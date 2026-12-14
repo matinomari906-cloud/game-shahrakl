@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>شهرک رهایشی حاجی فضل احمد عمر — مدل سه‌بعدی و ستلایت | مزار شریف</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --obsidian: #0A0D14;
+      --gold: #D4AF37;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--obsidian);
+      font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+      color: #F1F5F9;
+    }
+
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(15, 20, 32, 0.92), rgba(9, 12, 19, 0.89));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(10, 13, 20, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 9999px; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(30, 41, 59, 0.9);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 2px solid #0F172A;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+    }
+
+    .drive-btn {
+      background: linear-gradient(180deg, rgba(28, 36, 52, 0.94), rgba(14, 18, 28, 0.97));
+      border: 1.5px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+      touch-action: none;
+    }
+    .drive-btn:active, .drive-btn.active {
+      transform: scale(0.93);
+      border-color: #F59E0B;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.34), rgba(18, 22, 33, 0.96));
+    }
+    .drive-btn-brake:active, .drive-btn-brake.active {
+      border-color: #EF4444;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.35), rgba(18, 22, 33, 0.96));
+    }
+    .drive-btn-drift:active, .drive-btn-drift.active {
+      border-color: #38BDF8;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.32), rgba(18, 22, 33, 0.96));
+    }
+
+    /* Fallback heights (Tailwind's h-13/h-15/h-18/h-22 aren't in the default scale) */
+    #btnTouchDrift { height: 58px; }
+    #btnTouchBrake { height: 70px; }
+    #btnTouchGas   { height: 82px; }
+    @media (min-width: 640px) {
+      #btnTouchDrift { height: 66px; }
+      #btnTouchBrake { height: 78px; }
+      #btnTouchGas   { height: 92px; }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden bg-[#0A0D14]">
+
+  <!-- ==================== TOP NAV ==================== -->
+  <header class="z-30 shrink-0 glass-panel border-b border-amber-500/30 px-2.5 py-2 sm:px-4 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500/25 to-emerald-900/35 border border-amber-400/55 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </div>
+      <div class="truncate">
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-amber-300 truncate">
+            شهرک رهایشی حاجی فضل احمد عمر — مزار شریف (مدل سه‌بعدی و ستلایت)
+          </h1>
+          <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+            ادغام ستلایت + پلان تفصیلی بلخ
+          </span>
+        </div>
+        <p class="text-[10px] sm:text-xs text-slate-400 truncate">
+          ناحیه نهم مزار شریف • شاهراه A62 • بلاک‌های ۱ تا ۷ و ۳۲ کاربری رسمی وزارت شهرسازی و مسکن
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center bg-[#07090E] p-1 rounded-xl border border-amber-500/30 shadow-inner">
+      <button id="tabModeDrive" onclick="switchAppMode('drive')"
+        class="px-2.5 py-1.5 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 shadow-md">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M5 17h14M6 11l1.5-4.5h9L18 11m-12 0h12v6H6v-6z"/>
+          <circle cx="8.5" cy="14" r="1" fill="currentColor"/>
+          <circle cx="15.5" cy="14" r="1" fill="currentColor"/>
+        </svg>
+        <span>رانندگی سه‌بعدی</span>
+      </button>
+
+      <button id="tabModeExplore" onclick="switchAppMode('explore')"
+        class="px-2.5 py-1.5 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-amber-300">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+        </svg>
+        <span>نمای آزاد ستلایت/۳D</span>
+      </button>
+
+      <button id="tabModeSurvey" onclick="switchAppMode('survey')"
+        class="px-2.5 py-1.5 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-sky-300">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+        </svg>
+        <span>ترسیم سرک و متر</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="btnLightingCycle" onclick="cycleLightingMode()"
+        class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/35 text-amber-200 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition">
+        <span id="lightingIcon">☀️</span>
+        <span id="lightingLabel">روز روشن</span>
+      </button>
+
+      <button id="btnOpenDrawer" onclick="toggleDirectoryDrawer()"
+        class="px-2.5 py-1.5 sm:px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition">
+        <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span>فهرست ۳۲ کاربری و بلاک‌ها</span>
+      </button>
+
+      <button id="btnAudioToggle" onclick="toggleAudio()" title="صدای موتور و هشدارها"
+        class="p-2 rounded-xl glass-panel text-amber-400 hover:bg-amber-500/10 border border-amber-500/30 transition">
+        <svg id="svgAudioOn" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+        <svg id="svgAudioOff" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWPORT ==================== -->
+  <main id="viewportContainer" class="relative flex-1 w-full h-full overflow-hidden">
+    <div id="webglMount" class="w-full h-full block cursor-grab active:cursor-grabbing"></div>
+
+    <div id="toastStack" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+    <!-- Layer Panel -->
+    <div class="absolute top-2.5 right-2.5 z-20 glass-panel rounded-2xl p-2.5 w-[94%] max-w-[330px] border border-amber-500/35">
+      <div class="flex items-center justify-between gap-1.5 mb-2">
+        <span class="text-[11px] font-extrabold text-amber-300 flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          ترکیب ستلایت و پلان تفصیلی
+        </span>
+        <span id="blendPercentBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30" dir="ltr">
+          45% پلان
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1 mb-2">
+        <button id="presetHybrid" onclick="applyLayerPreset('hybrid')"
+          class="py-1 px-1.5 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 transition">
+          ستلایت + سه‌بعدی
+        </button>
+        <button id="presetSat" onclick="applyLayerPreset('satellite')"
+          class="py-1 px-1.5 rounded-lg text-[10px] font-semibold bg-slate-900/90 text-slate-200 border border-slate-700 hover:border-amber-400 transition">
+          ستلایت خالص
+        </button>
+        <button id="presetCad" onclick="applyLayerPreset('cad')"
+          class="py-1 px-1.5 rounded-lg text-[10px] font-semibold bg-slate-900/90 text-slate-200 border border-slate-700 hover:border-amber-400 transition">
+          پلان تفصیلی CAD
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-[10px] text-slate-300 mb-2">
+        <span class="shrink-0">ستلایت</span>
+        <input id="planBlendSlider" type="range" min="0" max="100" value="45" oninput="setPlanBlend(this.value)" class="flex-1">
+        <span class="shrink-0">پلان</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/90 text-[10px]">
+        <button id="btnToggleHouses" onclick="toggleResidentialHouses()"
+          class="px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 font-bold transition">
+          خانه‌های رهایشی: نمایش
+        </button>
+
+        <div id="tiltControlWrap" class="hidden flex items-center gap-1.5 flex-1 justify-end">
+          <span class="text-slate-400">زاویه:</span>
+          <input id="cameraTiltSlider" type="range" min="20" max="89" value="46" oninput="setExploreTilt(this.value)" class="w-20">
+          <span id="tiltAngleVal" class="text-amber-300 font-bold" dir="ltr">46°</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Directory Drawer -->
+    <aside id="directoryDrawer" class="hidden absolute top-2.5 right-2.5 bottom-2.5 z-40 w-[94%] sm:w-[400px] glass-panel rounded-2xl flex flex-col overflow-hidden border border-amber-400/50">
+      <div class="p-3 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
+        <div>
+          <h2 class="text-xs sm:text-sm font-extrabold text-amber-300">اطلس جامع شهرک حاجی فضل احمد عمر</h2>
+          <p class="text-[10px] text-slate-400">بلاک‌های ۱ تا ۷ • نقاط نقشه ستلایت • ۳۲ کاربری پلان تفصیلی</p>
+        </div>
+        <button onclick="toggleDirectoryDrawer(false)" class="p-1.5 rounded-lg bg-slate-800 hover:bg-red-900/70 text-slate-300 hover:text-white transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-2.5 border-b border-slate-800 bg-slate-900/50">
+        <div class="text-[10px] font-bold text-slate-400 mb-1.5">بلاک‌های هفت‌گانه پلان تفصیلی (بلاک ۱ تا ۷):</div>
+        <div class="grid grid-cols-7 gap-1 mb-2.5">
+          <button onclick="flyToBlock(1)" class="py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 border border-red-500/45 text-xs font-black text-red-200 transition">۱</button>
+          <button onclick="flyToBlock(2)" class="py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 border border-red-500/45 text-xs font-black text-red-200 transition">۲</button>
+          <button onclick="flyToBlock(3)" class="py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 border border-red-500/45 text-xs font-black text-red-200 transition">۳</button>
+          <button onclick="flyToBlock(4)" class="py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 border border-red-500/45 text-xs font-black text-red-200 transition">۴</button>
+          <button onclick="flyToBlock(5)" class="py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 border border-red-500/45 text-xs font-black text-red-200 transition">۵</button>
+          <button onclick="flyToBlock(6)" class="py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 border border-red-500/45 text-xs font-black text-red-200 transition">۶</button>
+          <button onclick="flyToBlock(7)" class="py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 border border-red-500/45 text-xs font-black text-red-200 transition">۷</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 mb-2">
+          <button id="dirTab32" onclick="switchDirectoryTab('plan32')"
+            class="py-1.5 rounded-xl text-[11px] font-bold bg-amber-500 text-slate-950 transition">
+            ۳۲ کاربری پلان تفصیلی
+          </button>
+          <button id="dirTabSat" onclick="switchDirectoryTab('sat6')"
+            class="py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-sky-400 transition">
+            نقاط نقشه ستلایت (۶ مکان)
+          </button>
+        </div>
+
+        <input id="directorySearch" type="text" oninput="renderDirectoryList(this.value)"
+          placeholder="جستجو (مثلاً: مسجد جامع، شفاخانه، دفتر شهرک، A62...)"
+          class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none">
+      </div>
+
+      <div id="directoryListBody" class="flex-1 overflow-y-auto p-2 space-y-1.5"></div>
+    </aside>
+
+    <!-- Landmark Popup -->
+    <div id="landmarkPopupCard" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-2xl p-3 w-[92%] max-w-md border border-amber-400/60 gold-glow">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span id="popupBadge" class="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-500 text-slate-950">شماره ۳۱</span>
+            <span id="popupSourceTag" class="text-[10px] text-emerald-300 font-bold">پلان تفصیلی</span>
+          </div>
+          <h3 id="popupTitle" class="text-sm sm:text-base font-extrabold text-white mt-1">مسجد جامع شهرک</h3>
+          <p id="popupDesc" class="text-[11px] text-slate-300 mt-0.5">محور مرکزی خدمات عامه • مساحت تقریبی ۷,۲۰۰ متر مربع</p>
+        </div>
+        <button onclick="closeLandmarkPopup()" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕</button>
+      </div>
+      <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center gap-2">
+        <button onclick="driveToSelectedLandmark()"
+          class="flex-1 py-1.5 px-3 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-xs transition">
+          رانندگی به این نقطه (GPS)
+        </button>
+        <button onclick="focusSelectedLandmark3D()"
+          class="py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold text-xs border border-slate-700 transition">
+          نمای نزدیک ۳D
+        </button>
+      </div>
+    </div>
+
+    <!-- Survey Toolbar -->
+    <div id="surveyPanel" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-2xl p-3 w-[94%] max-w-xl border border-sky-400/55">
+      <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+          <span class="text-xs font-extrabold text-sky-300">ابزار مهندسی ترسیم سرک سه‌بعدی و اندازه‌گیری فاصله</span>
+        </div>
+        <button onclick="switchAppMode('explore')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-lg">بستن ✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mb-2">
+        <button id="btnSubDrawRoad" onclick="setSurveySubMode('drawRoad')"
+          class="py-1.5 px-2.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
+          رسم سرک جدید (3D Asphalt)
+        </button>
+        <button id="btnSubMeasure" onclick="setSurveySubMode('measure')"
+          class="py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-sky-400 transition">
+          اندازه‌گیری فاصله (متر / کیلومتر)
+        </button>
+      </div>
+
+      <div class="bg-slate-950/85 p-2.5 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="surveyReadoutText" class="text-slate-200 font-semibold">
+          روی زمین سه‌بعدی کلیک کنید تا نقاط سرک جدید ثبت شود.
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnSaveRoad3D" onclick="finalizeCustom3DRoad()"
+            class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">
+            ثبت سرک در دنیای ۳D
+          </button>
+          <button onclick="undoSurveyPoint()"
+            class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">
+            بازگشت نقطه
+          </button>
+          <button onclick="clearSurveyObjects()"
+            class="px-2 py-1 rounded-lg bg-red-950/80 hover:bg-red-800 text-red-200 font-semibold text-[11px]">
+            پاک‌سازی
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Driving HUD -->
+    <div id="drivingHudLayer" class="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-2.5 sm:p-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="pointer-events-auto glass-panel rounded-2xl p-3 max-w-xs sm:max-w-sm w-full sm:w-auto border-r-4 border-r-amber-400">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold text-amber-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span id="gpsHeaderLabel">مأموریت ۱۰ مرحله‌ای بازرسی شهرک</span>
+            </span>
+            <div class="flex items-center gap-1 bg-slate-950/90 p-0.5 rounded-lg border border-slate-800 text-[10px]">
+              <button id="btnNavMission" onclick="setNavType('mission')" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">مأموریت</button>
+              <button id="btnNavFree" onclick="setNavType('free')" class="px-2 py-0.5 rounded text-slate-300 hover:text-white">گشت آزاد</button>
+            </div>
+          </div>
+
+          <div id="hudMissionTitle" class="text-xs sm:text-sm font-extrabold text-white leading-snug">
+            ۱. دفتر شهرک رهایشی حاجی فضل احمد عمر
+          </div>
+          <p id="hudMissionDesc" class="text-[11px] text-slate-300 mt-0.5">
+            فلش طلایی سه‌بعدی بالای موتر را دنبال کرده و به دفتر مرکزی شهرک بروید.
+          </p>
+
+          <div class="mt-2 pt-1.5 border-t border-slate-800/90 flex items-center justify-between text-[11px]">
+            <span class="text-amber-300 font-bold">فاصله: <strong id="hudDistVal" dir="ltr">0 m</strong></span>
+            <span class="text-slate-400">مرحله: <strong id="hudStageVal" class="text-white">۱ / ۱۰</strong></span>
+            <span class="text-emerald-400 font-bold">امتیاز: <strong id="hudScoreVal">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between gap-2">
+        <div class="pointer-events-auto flex items-end gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5">
+            <button id="btnTouchRight" class="drive-btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-amber-300" aria-label="راست">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button id="btnTouchLeft" class="drive-btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-amber-300" aria-label="چپ">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="btnTouchDrift" class="drive-btn drive-btn-drift px-2.5 rounded-2xl flex flex-col items-center justify-center text-sky-300">
+              <span class="text-[10px] font-extrabold">دریفت</span>
+              <span class="text-[8px] text-slate-400">Space</span>
+            </button>
+            <button id="btnTouchBrake" class="drive-btn drive-btn-brake px-3 rounded-2xl flex flex-col items-center justify-center text-red-400">
+              <span class="text-[11px] font-extrabold">برک</span>
+              <span class="text-[9px] text-slate-400">عقب</span>
+            </button>
+            <button id="btnTouchGas" class="drive-btn px-3.5 rounded-2xl flex flex-col items-center justify-center text-emerald-400 border-emerald-500/45">
+              <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+              </svg>
+              <span class="text-xs font-black">گاز</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pointer-events-auto hidden md:flex glass-panel rounded-2xl p-2.5 items-center gap-3">
+          <div class="text-right">
+            <div class="text-[10px] text-slate-400">موقعیت فعلی در شهرک</div>
+            <div id="hudZoneName" class="text-xs font-extrabold text-amber-300 truncate max-w-[190px]">
+              بلوار مرکزی شمال-جنوب
+            </div>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <button onclick="cycleDriveCamera()" id="btnCamAngle"
+                class="px-2 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[10px] text-sky-200 font-bold transition">
+                دوربین: سوم‌شخص (C)
+              </button>
+              <button onclick="resetCarToRoad()"
+                class="px-2 py-0.5 rounded-md bg-red-950/85 hover:bg-red-800 border border-red-500/40 text-[10px] text-red-200 font-semibold transition">
+                بازگشت به سرک (R)
+              </button>
+            </div>
+          </div>
+
+          <div class="w-15 h-15 rounded-xl bg-[#07090E] border border-amber-500/45 flex flex-col items-center justify-center px-3 py-2" style="width:60px;height:60px;">
+            <span id="hudSpeedNum" class="text-xl font-black text-white leading-none" dir="ltr">0</span>
+            <span class="text-[9px] text-amber-400 font-bold mt-0.5">km/h</span>
+          </div>
+        </div>
+
+        <div class="pointer-events-auto glass-panel rounded-2xl p-1.5 border border-amber-500/40 shadow-2xl">
+          <div class="relative rounded-xl overflow-hidden bg-[#0B0F17] w-28 h-36 sm:w-40 sm:h-48">
+            <canvas id="radarMiniMap" class="w-full h-full block"></canvas>
+            <button onclick="cycleDriveCamera()" class="md:hidden absolute bottom-1 right-1 bg-slate-950/90 px-1.5 py-0.5 rounded text-[9px] text-sky-300 font-bold border border-sky-500/40">
+              دوربین (C)
+            </button>
+            <div class="absolute top-1 right-1 bg-slate-950/85 px-1.5 py-0.5 rounded text-[8px] sm:text-[9px] text-amber-300 font-bold border border-amber-500/30">
+              رادار پلان و ستلایت
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="missionVictoryModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border-2 border-amber-400/65 gold-glow">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center mb-4 shadow-lg">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-amber-300 mb-1">بازرسی سه‌بعدی شهرک با موفقیت تکمیل شد!</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+          شما تمامی نقاط کلیدی نقشه ستلایت و کاربری‌های رسمی پلان تفصیلی شهرک حاجی فضل احمد عمر در مزار شریف را با موفقیت بازدید کردید.
+        </p>
+        <div class="bg-slate-950/85 rounded-2xl p-3 mb-5 border border-slate-800 flex justify-around text-xs">
+          <div>
+            <div class="text-slate-400">امتیاز نهایی</div>
+            <div id="victoryScore" class="text-lg font-black text-amber-400 mt-0.5">1000</div>
+          </div>
+          <div class="border-r border-slate-800"></div>
+          <div>
+            <div class="text-slate-400">مدت زمان بازدید</div>
+            <div id="victoryTime" class="text-lg font-black text-emerald-400 mt-0.5" dir="ltr">02:10</div>
+          </div>
+        </div>
+        <div class="flex gap-2.5">
+          <button onclick="restartMission()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-extrabold text-sm shadow-lg">
+            بازرسی مجدد
+          </button>
+          <button onclick="closeVictoryModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700">
+            ادامه گشت آزاد
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ============================================================================
+       1. WORLD CONSTANTS, COORDINATE MAPPING, APP STATE
+       ============================================================================ */
+    const WORLD_W = 1200;
+    const WORLD_D = 1400;
+    const METERS_PER_UNIT = 2.5;
+
+    function toWorldX(planX) { return (planX - 1500) * 0.4; }
+    function toWorldZ(planY) { return (planY - 1750) * 0.4; }
+    function toPlanX(wx) { return wx / 0.4 + 1500; }
+    function toPlanY(wz) { return wz / 0.4 + 1750; }
+
+    const appState = {
+      mode: 'drive',
+      navType: 'mission',
+      lighting: 'day',
+      planOpacity: 0.45,
+      showHouses: true,
+      driveCamMode: 0,
+      dirTab: 'plan32',
+      audioEnabled: false,
+
+      missionIndex: 0,
+      score: 0,
+      startTime: Date.now(),
+      customTarget: null,
+      selectedLandmark: null,
+
+      orbitTarget: new THREE.Vector3(0, 0, -40),
+      orbitDist: 560,
+      orbitYaw: 0,
+      orbitTiltDeg: 46,
+      isPointerDown: false,
+      isPanning: false,
+      pointerMoved: false,
+
+      surveySubMode: 'drawRoad',
+      draftRoadPts: [],
+      measurePts: []
+    };
+
+    const townshipPolygonPlan = [
+      { x: 240, y: 110 },  { x: 560, y: 110 },  { x: 560, y: 290 },  { x: 1760, y: 270 },
+      { x: 1760, y: 530 }, { x: 2790, y: 530 }, { x: 2740, y: 2010 },{ x: 2670, y: 2370 },
+      { x: 860, y: 2380 }, { x: 820, y: 2470 }, { x: 650, y: 2470 },  { x: 760, y: 3120 },
+      { x: 590, y: 3410 }, { x: 420, y: 3390 }, { x: 350, y: 2880 },  { x: 220, y: 2470 },
+      { x: 150, y: 2010 }, { x: 170, y: 1180 }, { x: 230, y: 310 }
+    ];
+
+    const blocksData = [
+      { num: 1, label: 'بلاک ۱', persian: '۱', px: 1110, py: 2190, w: 460, d: 300, desc: 'بلاک رهایشی جنوب مرکزی هم‌جوار ساحه سبز و بلوار جنوبی' },
+      { num: 2, label: 'بلاک ۲', persian: '۲', px: 980,  py: 1160, w: 740, d: 1640, desc: 'بلاک بزرگ مرکزی-غربی دارای قطعات رهایشی منظم و مارکیت محله' },
+      { num: 3, label: 'بلاک ۳', persian: '۳', px: 510,  py: 2240, w: 640, d: 380, desc: 'بلاک رهایشی جنوب غربی دارای پارک محله بازی اطفال' },
+      { num: 4, label: 'بلاک ۴', persian: '۴', px: 380,  py: 1120, w: 380, d: 1640, desc: 'بلاک رهایشی نوار غربی شهرک در جنوب ساحه قبرستان' },
+      { num: 5, label: 'بلاک ۵', persian: '۵', px: 495,  py: 2880, w: 340, d: 880, desc: 'بخش توسعه‌ای زاویه‌دار جنوب غربی با قطعات مورب' },
+      { num: 6, label: 'بلاک ۶', persian: '۶', px: 2280, py: 1380, w: 940, d: 1200, desc: 'بلاک وسیع شرقی شهرک متصل به شاهراه A62 و مجتمع‌های چندمنزله' },
+      { num: 7, label: 'بلاک ۷', persian: '۷', px: 1610, py: 2190, w: 450, d: 300, desc: 'بلاک جنوب مرکزی متصل به بلوار مرکزی و خدمات شهری' }
+    ];
+
+    const official32Items = [
+      { id: 1,  name: 'مسجد شریف', cat: 'mosque', color: '#0D9488', px: 960, py: 1620, pw: 95, pd: 80, h: 12, block: 'بلاک ۲', area: '۲,۴۰۰ م.م' },
+      { id: 2,  name: 'مکتب ذکور', cat: 'school', color: '#F59E0B', px: 1470, py: 680, pw: 110, pd: 85, h: 11, block: 'محور مرکزی', area: '۴,۲۰۰ م.م' },
+      { id: 3,  name: 'مکتب اناث', cat: 'school', color: '#FBBF24', px: 1650, py: 680, pw: 110, pd: 85, h: 11, block: 'محور مرکزی', area: '۴,۲۰۰ م.م' },
+      { id: 4,  name: 'کودکستان', cat: 'school', color: '#FDE047', px: 1470, py: 820, pw: 95, pd: 70, h: 8, block: 'محور مرکزی', area: '۲,۱۰۰ م.م' },
+      { id: 5,  name: 'مارکیت محله', cat: 'commercial', color: '#FB7185', px: 760, py: 1020, pw: 90, pd: 70, h: 10, block: 'بلاک ۲', area: '۱,۹۵۰ م.م' },
+      { id: 6,  name: 'مدرسه', cat: 'school', color: '#2DD4BF', px: 1650, py: 820, pw: 95, pd: 70, h: 10, block: 'محور مرکزی', area: '۲,۵۰۰ م.م' },
+      { id: 7,  name: 'تشناب وضوخانه', cat: 'civic', color: '#38BDF8', px: 1510, py: 1210, pw: 55, pd: 45, h: 6, block: 'محور مرکزی', area: '۴۵۰ م.م' },
+      { id: 8,  name: 'کلینیک صحی', cat: 'hospital', color: '#EF4444', px: 2210, py: 1120, pw: 95, pd: 75, h: 10, block: 'بلاک ۶', area: '۲,۳۰۰ م.م' },
+      { id: 9,  name: 'پارک محله بازی اطفال', cat: 'park', color: '#22C55E', px: 470, py: 2220, pw: 130, pd: 95, h: 2, block: 'بلاک ۳', area: '۵,۴۰۰ م.م' },
+      { id: 10, name: 'لیسه ذکور', cat: 'school', color: '#D97706', px: 1470, py: 960, pw: 115, pd: 90, h: 13, block: 'محور مرکزی', area: '۶,۱۰۰ م.م' },
+      { id: 11, name: 'لیسه اناث', cat: 'school', color: '#B45309', px: 1650, py: 960, pw: 115, pd: 90, h: 13, block: 'محور مرکزی', area: '۶,۱۰۰ م.م' },
+      { id: 12, name: 'حمام شهری', cat: 'civic', color: '#0EA5E9', px: 1470, py: 1460, pw: 80, pd: 65, h: 8, block: 'محور مرکزی', area: '۱,۴۰۰ م.م' },
+      { id: 13, name: 'ذخیره آب', cat: 'water', color: '#0284C7', px: 2490, py: 2160, pw: 100, pd: 85, h: 24, block: 'بلاک ۶ جنوبی', area: '۳,۲۰۰ م.م' },
+      { id: 14, name: 'شفاخانه پنجاه بستر', cat: 'hospital', color: '#DC2626', px: 1650, py: 1640, pw: 140, pd: 110, h: 16, block: 'محور مرکزی', area: '۸,۵۰۰ م.م' },
+      { id: 15, name: 'بلاکهای رهایشی و تجارتی در ۴ منزل', cat: 'tower', color: '#A855F7', px: 1920, py: 630, pw: 145, pd: 75, h: 22, block: 'شمال بلاک ۶', area: '۷,۸۰۰ م.م' },
+      { id: 16, name: 'بلاکهای تجارتی در سه منزل', cat: 'tower', color: '#EC4899', px: 2150, py: 630, pw: 145, pd: 75, h: 17, block: 'شمال بلاک ۶', area: '۷,۴۰۰ م.م' },
+      { id: 17, name: 'پسته خانه', cat: 'civic', color: '#6366F1', px: 1470, py: 1580, pw: 75, pd: 60, h: 8, block: 'محور مرکزی', area: '۱,۱۰۰ م.م' },
+      { id: 18, name: 'مخابرات', cat: 'civic', color: '#818CF8', px: 1470, py: 1680, pw: 75, pd: 60, h: 12, block: 'محور مرکزی', area: '۱,۲۰۰ م.م' },
+      { id: 19, name: 'تعمیر خدماتی شهرک', cat: 'civic', color: '#F59E0B', px: 1470, py: 1110, pw: 110, pd: 80, h: 12, block: 'محور مرکزی', area: '۳,۶۰۰ م.م' },
+      { id: 20, name: 'تشناب شهری', cat: 'civic', color: '#38BDF8', px: 1990, py: 1920, pw: 60, pd: 45, h: 6, block: 'بلاک ۶', area: '۴۲۰ م.م' },
+      { id: 21, name: 'ورزشگاه ورزشی محله', cat: 'stadium', color: '#16A34A', px: 2060, py: 2190, pw: 175, pd: 125, h: 7, block: 'بلاک ۶ جنوبی', area: '۱۲,۴۰۰ م.م' },
+      { id: 22, name: 'تصفیه خانه و فاضلاب', cat: 'water', color: '#0369A1', px: 2520, py: 2290, pw: 125, pd: 90, h: 7, block: 'جنوب شرق', area: '۶,۸۰۰ م.م' },
+      { id: 23, name: 'ساحه تجارتی و فضای سبز', cat: 'park', color: '#15803D', px: 1110, py: 2160, pw: 135, pd: 95, h: 2, block: 'بلاک ۱', area: '۶,۲۰۰ م.م' },
+      { id: 24, name: 'بلاکهای رهایشی و تجارتی در پنج منزل', cat: 'tower', color: '#9333EA', px: 2420, py: 630, pw: 155, pd: 75, h: 27, block: 'شمال بلاک ۶', area: '۸,۹۰۰ م.م' },
+      { id: 25, name: 'اتاق امام مسجد', cat: 'civic', color: '#0D9488', px: 1715, py: 1210, pw: 60, pd: 50, h: 7, block: 'محور مرکزی', area: '۶۵۰ م.م' },
+      { id: 26, name: 'پارک عمومی', cat: 'park', color: '#10B981', px: 1560, py: 1360, pw: 180, pd: 115, h: 2, block: 'محور مرکزی', area: '۱۴,۵۰۰ م.م' },
+      { id: 27, name: 'کتابخانه', cat: 'civic', color: '#EAB308', px: 1650, py: 1470, pw: 85, pd: 65, h: 10, block: 'محور مرکزی', area: '۱,۶۰۰ م.م' },
+      { id: 28, name: 'صالون فاتحه خوانی زنانه', cat: 'civic', color: '#64748B', px: 640, py: 230, pw: 110, pd: 70, h: 9, block: 'شمال غرب', area: '۲,۸۰۰ م.م' },
+      { id: 29, name: 'مسجد شریف شرقی', cat: 'mosque', color: '#14B8A6', px: 1560, py: 1860, pw: 125, pd: 85, h: 13, block: 'محور مرکزی', area: '۵,۹۰۰ م.م' },
+      { id: 30, name: 'صالون عروسی', cat: 'commercial', color: '#E11D48', px: 2290, py: 2180, pw: 120, pd: 85, h: 11, block: 'بلاک ۶ جنوبی', area: '۴,۱۰۰ م.م' },
+      { id: 31, name: 'مسجد جامع', cat: 'grand_mosque', color: '#0F766E', px: 1640, py: 1120, pw: 130, pd: 100, h: 20, block: 'محور مرکزی', area: '۷,۲۰۰ م.م' },
+      { id: 32, name: 'ساحه قبرستان', cat: 'cemetery', color: '#475569', px: 400, py: 200, pw: 280, pd: 150, h: 3, block: 'شمال غرب', area: '۳۸,۵۰۰ م.م' }
+    ];
+
+    const satelliteLandmarks = [
+      { id: 'sat_office', code: 'S1', name: 'دفتر شهرک رهایشی حاجی فضل احمد عمر', px: 690, py: 1880, pw: 90, pd: 65, h: 11, color: '#38BDF8', block: 'بلاک ۲ / جاده ستلایت', desc: 'دفتر مرکزی فروشات، معلومات و تنظیم امور شهرک در نقشه ستلایت' },
+      { id: 'sat_park1',  code: 'S2', name: 'پارک قسمت اول شهرک حاجی فضل احمد عمر', px: 820, py: 2120, pw: 120, pd: 85, h: 2, color: '#22C55E', block: 'قسمت اول جنوب غرب', desc: 'پارک تفریحی قسمت اول شهرک مطابق موقعیت نقشه ستلایت مزار شریف' },
+      { id: 'sat_bibi',   code: 'S3', name: 'مسجد جامع بی‌بی رویه', px: 690, py: 2320, pw: 110, pd: 80, h: 16, color: '#14B8A6', block: 'بلاک ۳ / جنوب غرب', desc: 'مسجد جامع بی‌بی رویه ثبت‌شده در نقشه گوگل مپ مزار شریف' },
+      { id: 'sat_a62',    code: 'S4', name: 'دروازه شاهراه A62 (شرق شهرک)', px: 2820, py: 1160, pw: 80, pd: 90, h: 10, color: '#F59E0B', block: 'مرز شرقی / شاهراه A62', desc: 'اتصال مستقیم سرک‌های شهرک به شاهراه A62 در شرق مزار شریف' },
+      { id: 'sat_parking',code: 'S5', name: 'پارکینگ عمومی جنوبی (P)', px: 960, py: 2470, pw: 115, pd: 70, h: 4, color: '#60A5FA', block: 'ورودی جنوبی شهرک', desc: 'محوطه توقفگاه و پارکینگ عمومی در ورودی جنوبی شهرک' },
+      { id: 'sat_pin',    code: 'S6', name: 'پین مرکزی شهرک (نقطه مرجع نقشه)', px: 1380, py: 1480, pw: 65, pd: 65, h: 14, color: '#EF4444', block: 'مرکز پلان و ستلایت', desc: 'نقطه مرجع مرکزی ثبت‌شده در نقشه ستلایت شهرک حاجی فضل احمد عمر' }
+    ];
+
+    const majorRoadPolylines = [
+      { id: 'r_spine_w', name: 'بلوار مرکزی شمال-جنوب (باند غربی)', width: 14, widthM: '30m', pts: [{x:1380,y:280},{x:1380,y:1150},{x:1380,y:2010},{x:1380,y:2370}] },
+      { id: 'r_spine_e', name: 'بلوار مرکزی شمال-جنوب (باند شرقی)', width: 14, widthM: '30m', pts: [{x:1765,y:280},{x:1765,y:1150},{x:1765,y:2010},{x:1865,y:2370}] },
+      { id: 'r_south_blvd', name: 'بلوار عریض شرقی-غربی جنوبی (۴۰ متری)', width: 19, widthM: '40m', pts: [{x:140,y:2010},{x:585,y:2010},{x:1380,y:2010},{x:1765,y:2010},{x:2280,y:2010},{x:2830,y:2010}] },
+      { id: 'r_north_border', name: 'سرک مرز شمالی شهرک (۲۰ متری)', width: 12, widthM: '20m', pts: [{x:230,y:300},{x:585,y:300},{x:1380,y:290},{x:1765,y:290}] },
+      { id: 'r_b6_north', name: 'سرک شمالی بلاک ۶ و برج‌ها (۲۵ متری)', width: 13, widthM: '25m', pts: [{x:1765,y:540},{x:2280,y:540},{x:2830,y:540}] },
+      { id: 'r_b6_mid', name: 'سرک میانی شمالی بلاک ۶ (۲۰ متری)', width: 12, widthM: '20m', pts: [{x:1765,y:745},{x:2280,y:745},{x:2780,y:745}] },
+      { id: 'r_west_4_2', name: 'سرک جداکننده بلاک ۴ و بلاک ۲ (۲۰ متری)', width: 12, widthM: '20m', pts: [{x:585,y:120},{x:585,y:300},{x:585,y:1150},{x:585,y:2010}] },
+      { id: 'r_west_perim', name: 'سرک محیطی غربی بلاک ۴ و ۳', width: 11, widthM: '20m', pts: [{x:230,y:300},{x:170,y:1180},{x:155,y:2010},{x:230,y:2455}] },
+      { id: 'r_east_perim', name: 'سرک محیطی شرقی بلاک ۶', width: 12, widthM: '20m', pts: [{x:2790,y:540},{x:2765,y:1280},{x:2740,y:2010},{x:2675,y:2370}] },
+      { id: 'r_a62_highway', name: 'شاهراه A62 مزار شریف (مرز شرقی)', width: 20, widthM: 'A62', pts: [{x:2840,y:120},{x:2840,y:1160},{x:2830,y:2010},{x:2810,y:2900}] },
+      { id: 'r_b6_vert', name: 'سرک عمودی مرکزی بلاک ۶ (۲۰ متری)', width: 12, widthM: '20m', pts: [{x:2280,y:540},{x:2280,y:1380},{x:2280,y:2010},{x:2280,y:2370}] },
+      { id: 'r_mid_ew', name: 'سرک عرضانی مرکزی شهرک (بلاک ۴، ۲ و ۶)', width: 12, widthM: '20m', pts: [{x:170,y:1160},{x:585,y:1160},{x:1380,y:1160},{x:1765,y:1160},{x:2280,y:1160},{x:2840,y:1160}] },
+      { id: 'r_south_div', name: 'سرک جنوبی بلاک‌های ۳، ۱، ۷ و ۶', width: 12, widthM: '20m', pts: [{x:230,y:2455},{x:645,y:2455},{x:860,y:2365},{x:1380,y:2365},{x:1865,y:2365},{x:2675,y:2365}] },
+      { id: 'r_b5_w', name: 'سرک غربی بلاک ۵ زاویه‌دار', width: 11, widthM: '16m', pts: [{x:250,y:2455},{x:365,y:2880},{x:435,y:3380}] },
+      { id: 'r_b5_c', name: 'سرک مرکزی بلاک ۵ زاویه‌دار', width: 11, widthM: '20m', pts: [{x:455,y:2455},{x:560,y:2980},{x:515,y:3390}] },
+      { id: 'r_b5_e', name: 'سرک شرقی بلاک ۵ زاویه‌دار', width: 11, widthM: '16m', pts: [{x:645,y:2455},{x:745,y:3110},{x:590,y:3400}] }
+    ];
+
+    const subRoadPolylines = [];
+    (function buildSubStreets() {
+      for (let y = 510; y <= 1820; y += 215) {
+        subRoadPolylines.push({ id: `sb4_${y}`, name: 'کوچه رهایشی بلاک ۴', width: 7.5, pts: [{x:195,y},{x:585,y}] });
+        subRoadPolylines.push({ id: `sb2_${y}`, name: 'کوچه رهایشی بلاک ۲', width: 7.5, pts: [{x:585,y},{x:1380,y}] });
+      }
+      for (let y = 950; y <= 1820; y += 210) {
+        subRoadPolylines.push({ id: `sb6_${y}`, name: 'کوچه رهایشی بلاک ۶', width: 7.5, pts: [{x:1765,y},{x:2750,y}] });
+      }
+      [850, 1115].forEach((x, i) => subRoadPolylines.push({ id: `sb2v_${i}`, name: 'سرک فرعی بلاک ۲', width: 8, pts: [{x,y:300},{x,y:2010}] }));
+      [2020, 2520].forEach((x, i) => subRoadPolylines.push({ id: `sb6v_${i}`, name: 'سرک فرعی بلاک ۶', width: 8, pts: [{x,y:745},{x,y:2010}] }));
+      subRoadPolylines.push({ id: 'sb_south_h', name: 'کوچه رهایشی بخش جنوبی', width: 7.5, pts: [{x:190,y:2190},{x:1850,y:2190}] });
+    })();
+
+    let userCustomRoads = [];
+
+    const integratedMission = [
+      { key: 'sat_office', title: '۱. دفتر شهرک رهایشی حاجی فضل احمد عمر', desc: 'به سمت دفتر مرکزی شهرک در محور غربی نقشه ستلایت حرکت کنید.' },
+      { key: 'sat_park1',  title: '۲. پارک قسمت اول شهرک (نقطه ستلایت)', desc: 'به پارک تفریحی قسمت اول در جنوب غرب بلوار اصلی بروید.' },
+      { key: 'sat_bibi',   title: '۳. مسجد جامع بی‌بی رویه', desc: 'در بخش جنوب غربی (بلاک ۳) به مسجد جامع بی‌بی رویه برسید.' },
+      { key: '19',         title: '۴. تعمیر خدماتی شهرک (شماره ۱۹ پلان)', desc: 'وارد بلوار مرکزی شده و به تعمیر خدماتی شهرک بروید.' },
+      { key: '31',         title: '۵. مسجد جامع پلان تفصیلی (شماره ۳۱)', desc: 'به صحن مسجد جامع بزرگ در محور خدمات عامه رانندگی کنید.' },
+      { key: '26',         title: '۶. پارک عمومی مرکزی (شماره ۲۶ پلان)', desc: 'به پارک عمومی سرسبز در قلب محور مرکزی بروید.' },
+      { key: '14',         title: '۷. شفاخانه پنجاه بستر (شماره ۱۴ پلان)', desc: 'مجتمع صحی و شفاخانه ۵۰ بستر را در جنوب محور مرکزی بازرسی کنید.' },
+      { key: 'sat_a62',    title: '۸. دروازه شاهراه A62 (شرق شهرک)', desc: 'از سرک عرضانی به سمت شرق رانده و خروجی شاهراه A62 را بررسی کنید.' },
+      { key: '21',         title: '۹. ورزشگاه ورزشی محله (شماره ۲۱ پلان)', desc: 'در جنوب شرق بلاک ۶ به میدان ورزشی و ورزشگاه شهرک بروید.' },
+      { key: '32',         title: '۱۰. ساحه قبرستان شمال غرب (شماره ۳۲)', desc: 'به منتهی‌الیه شمال غربی شهرک در کنار بلاک ۴ رانندگی کنید.' }
+    ];
+
+    function getAllLandmarks() {
+      const list = [];
+      for (const f of official32Items) {
+        list.push({
+          uid: String(f.id),
+          badge: `شماره ${f.id}`,
+          source: 'پلان تفصیلی',
+          name: f.name,
+          cat: f.cat,
+          color: f.color,
+          wx: toWorldX(f.px),
+          wz: toWorldZ(f.py),
+          ww: f.pw * 0.4,
+          wd: f.pd * 0.4,
+          wh: f.h,
+          block: f.block,
+          desc: `${f.block} • کاربری رسمی شماره ${f.id} • مساحت: ${f.area}`
+        });
+      }
+      for (const s of satelliteLandmarks) {
+        list.push({
+          uid: s.id,
+          badge: s.code,
+          source: 'نقشه ستلایت',
+          name: s.name,
+          cat: 'satellite_pin',
+          color: s.color,
+          wx: toWorldX(s.px),
+          wz: toWorldZ(s.py),
+          ww: s.pw * 0.4,
+          wd: s.pd * 0.4,
+          wh: s.h,
+          block: s.block,
+          desc: s.desc
+        });
+      }
+      return list;
+    }
+
+    const ALL_LANDMARKS = getAllLandmarks();
+
+    /* ============================================================================
+       2. THREE.JS SCENE
+       ============================================================================ */
+    let scene, camera, renderer, raycaster;
+    let ambientLight, sunLight;
+    let satGroundMesh, planOverlayMesh, planOverlayMat;
+    let housesInstancedMesh;
+    const roadGroup = new THREE.Group();
+    const customRoadGroup = new THREE.Group();
+    const landmarkGroup = new THREE.Group();
+    const surveyGroup = new THREE.Group();
+    let streetLights = [];
+    let buildingWindowMats = [];
+    const clickableMeshes = [];
+
+    let carGroup, carHeadlightL, brakeLightMat;
+    let wheelFL, wheelFR, wheelRL, wheelRR;
+    let gpsArrowGroup, targetBeaconGroup, selectionRingMesh;
+
+    function initThreeScene() {
+      const mount = document.getElementById('webglMount');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color('#7895B2');
+      scene.fog = new THREE.FogExp2('#8BA4BD', 0.00042);
+
+      camera = new THREE.PerspectiveCamera(52, mount.clientWidth / mount.clientHeight, 1, 3500);
+      camera.position.set(-48, 42, -310);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(mount.clientWidth, mount.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      mount.appendChild(renderer.domElement);
+
+      raycaster = new THREE.Raycaster();
+
+      ambientLight = new THREE.HemisphereLight('#FFFBEB', '#475569', 0.85);
+      scene.add(ambientLight);
+
+      sunLight = new THREE.DirectionalLight('#FFF7ED', 1.15);
+      sunLight.position.set(360, 520, 280);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.near = 50;
+      sunLight.shadow.camera.far = 1600;
+      const d = 680;
+      sunLight.shadow.camera.left = -d;
+      sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d;
+      sunLight.shadow.camera.bottom = -d;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      buildHybridTerrainPlanes();
+      scene.add(roadGroup);
+      scene.add(customRoadGroup);
+      build3DRoadNetwork();
+      buildInstancedCourtyardHouses();
+      scene.add(landmarkGroup);
+      build3DLandmarks();
+      scene.add(surveyGroup);
+      build3DSuvVehicle();
+      buildGpsAndSelectionIndicators();
+    }
+
+    function generateSatelliteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 2048;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#6B5E4E';
+      ctx.fillRect(0, 0, 2048, 2048);
+
+      let seed = 4219;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      const earthTones = ['#776958', '#5E5244', '#827462', '#65594A', '#706552'];
+      for (let i = 0; i < 650; i++) {
+        ctx.fillStyle = earthTones[i % earthTones.length];
+        ctx.globalAlpha = 0.25 + rand() * 0.28;
+        const x = rand() * 2048;
+        const y = rand() * 2048;
+        const w = 40 + rand() * 190;
+        const h = 30 + rand() * 160;
+        ctx.fillRect(x, y, w, h);
+      }
+      ctx.globalAlpha = 1.0;
+
+      ctx.strokeStyle = 'rgba(82, 92, 68, 0.32)';
+      ctx.lineWidth = 2;
+      for (let gx = 80; gx < 1960; gx += 95) {
+        for (let gy = 20; gy < 240; gy += 65) {
+          if (rand() > 0.4) {
+            ctx.fillStyle = rand() > 0.5 ? 'rgba(85, 96, 66, 0.22)' : 'rgba(130, 114, 92, 0.22)';
+            ctx.fillRect(gx, gy, 88, 58);
+          }
+          ctx.strokeRect(gx, gy, 88, 58);
+        }
+      }
+
+      for (let sx = 460; sx < 1960; sx += 28) {
+        for (let sy = 1430; sy < 1990; sy += 26) {
+          if (rand() > 0.22) {
+            ctx.fillStyle = rand() > 0.5 ? '#594F45' : '#7D7062';
+            ctx.fillRect(sx, sy, 20, 18);
+          }
+        }
+      }
+
+      const sx = 2048 / 3000;
+      const sy = 2048 / 3500;
+      ctx.strokeStyle = 'rgba(165, 150, 130, 0.55)';
+      ctx.lineWidth = 7;
+      ctx.setLineDash([16, 10]);
+      const satTracks = [
+        [{x:690,y:1880}, {x:880,y:1060}, {x:1760,y:1020}, {x:1840,y:1150}, {x:2820,y:1160}],
+        [{x:880,y:1060}, {x:690,y:2320}, {x:960,y:2470}],
+        [{x:690,y:2320}, {x:1380,y:2220}, {x:2100,y:2120}, {x:2810,y:2150}],
+        [{x:1380,y:1480}, {x:2810,y:1920}]
+      ];
+      for (const tr of satTracks) {
+        ctx.beginPath();
+        tr.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x * sx, p.y * sy) : ctx.lineTo(p.x * sx, p.y * sy)));
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.72)';
+      ctx.font = 'bold 26px Vazirmatn, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('شاهراه A62 (مزار شریف)', 2860 * sx, 920 * sy);
+      ctx.fillText('جانب وحدتی ↑', 1100 * sx, 90 * sy);
+      ctx.fillText('← جانب شبرغان', 120 * sx, 1650 * sy);
+      ctx.fillText('رمان کربلا / ساحات هم‌جوار جنوبی', 2250 * sx, 2680 * sy);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function generateMasterPlanTexture() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 2048;
+      const ctx = c.getContext('2d');
+
+      const sx = 2048 / 3000;
+      const sy = 2048 / 3500;
+
+      ctx.clearRect(0, 0, 2048, 2048);
+
+      ctx.save();
+      ctx.beginPath();
+      townshipPolygonPlan.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x * sx, p.y * sy) : ctx.lineTo(p.x * sx, p.y * sy)));
+      ctx.closePath();
+
+      ctx.fillStyle = '#F7F4EB';
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#0F172A';
+      ctx.stroke();
+      ctx.clip();
+
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.38)';
+      ctx.lineWidth = 1.2;
+      for (let x = 150; x <= 2800; x += 48) {
+        ctx.beginPath();
+        ctx.moveTo(x * sx, 100 * sy);
+        ctx.lineTo(x * sx, 3420 * sy);
+        ctx.stroke();
+      }
+      for (let y = 100; y <= 3420; y += 54) {
+        ctx.beginPath();
+        ctx.moveTo(150 * sx, y * sy);
+        ctx.lineTo(2800 * sx, y * sy);
+        ctx.stroke();
+      }
+
+      for (const r of subRoadPolylines) {
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = r.width * 1.4;
+        ctx.beginPath();
+        r.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x * sx, p.y * sy) : ctx.lineTo(p.x * sx, p.y * sy)));
+        ctx.stroke();
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = r.width * 1.1;
+        ctx.beginPath();
+        r.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x * sx, p.y * sy) : ctx.lineTo(p.x * sx, p.y * sy)));
+        ctx.stroke();
+      }
+
+      for (const r of majorRoadPolylines) {
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = r.width * 1.5;
+        ctx.beginPath();
+        r.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x * sx, p.y * sy) : ctx.lineTo(p.x * sx, p.y * sy)));
+        ctx.stroke();
+
+        ctx.strokeStyle = '#F8FAFC';
+        ctx.lineWidth = r.width * 1.15;
+        ctx.beginPath();
+        r.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x * sx, p.y * sy) : ctx.lineTo(p.x * sx, p.y * sy)));
+        ctx.stroke();
+      }
+
+      for (const item of official32Items) {
+        const ix = (item.px - item.pw / 2) * sx;
+        const iy = (item.py - item.pd / 2) * sy;
+        const iw = item.pw * sx;
+        const id = item.pd * sy;
+        ctx.fillStyle = item.color + '44';
+        ctx.strokeStyle = item.color;
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(ix, iy, iw, id);
+        ctx.strokeRect(ix, iy, iw, id);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 14px Vazirmatn, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${item.id}`, item.px * sx, item.py * sy);
+      }
+
+      for (const b of blocksData) {
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.85)';
+        ctx.font = '900 72px Vazirmatn, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.persian, b.px * sx, b.py * sy);
+      }
+
+      ctx.save();
+      ctx.translate(980 * sx, 1340 * sy);
+      ctx.rotate(-0.68);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+      ctx.font = '900 34px Vazirmatn, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('پلان تفصیلی منظور شد — وزارت شهرسازی و مسکن', 0, 0);
+      ctx.restore();
+
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 3;
+      ctx.fillRect(1560 * sx, 2600 * sy, 1180 * sx, 340 * sy);
+      ctx.strokeRect(1560 * sx, 2600 * sy, 1180 * sx, 340 * sy);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '900 22px Vazirmatn, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('پلان تفصیلی انکشافی شهرک حاجی فضل احمد عمر', 2150 * sx, 2680 * sy);
+      ctx.font = '700 16px Vazirmatn, sans-serif';
+      ctx.fillStyle = '#059669';
+      ctx.fillText('منظورشده مقام وزارت شهرسازی و مسکن و ریاست شهرسازی ولایت بلخ', 2150 * sx, 2740 * sy);
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 14px Vazirmatn, sans-serif';
+      ctx.fillText('مساحت مجموعی: ۳,۷۷۶,۱۱۳ متر مربع | طرح و ترسیم: دیپلوم مهندس هما', 2150 * sx, 2800 * sy);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function buildHybridTerrainPlanes() {
+      const satTex = generateSatelliteTexture();
+      const planTex = generateMasterPlanTexture();
+
+      const geo = new THREE.PlaneGeometry(WORLD_W, WORLD_D);
+      geo.rotateX(-Math.PI / 2);
+
+      const satMat = new THREE.MeshStandardMaterial({ map: satTex, roughness: 0.92, metalness: 0.04 });
+      satGroundMesh = new THREE.Mesh(geo, satMat);
+      satGroundMesh.receiveShadow = true;
+      scene.add(satGroundMesh);
+
+      const overlayGeo = new THREE.PlaneGeometry(WORLD_W, WORLD_D);
+      overlayGeo.rotateX(-Math.PI / 2);
+      planOverlayMat = new THREE.MeshStandardMaterial({
+        map: planTex,
+        transparent: true,
+        opacity: appState.planOpacity,
+        depthWrite: false,
+        roughness: 0.85
+      });
+      planOverlayMesh = new THREE.Mesh(overlayGeo, planOverlayMat);
+      planOverlayMesh.position.y = 0.08;
+      planOverlayMesh.receiveShadow = true;
+      scene.add(planOverlayMesh);
+    }
+
+    function create3DRoadFromPolyline(ptsPlan, widthUnits, isMajor, isCustom = false) {
+      const group = new THREE.Group();
+      const asphaltMat = new THREE.MeshStandardMaterial({
+        color: isCustom ? '#1E3A2F' : '#262B36',
+        roughness: 0.82,
+        metalness: 0.08
+      });
+      const lineMat = new THREE.MeshBasicMaterial({ color: isCustom ? '#34D399' : '#F59E0B' });
+
+      for (let i = 0; i < ptsPlan.length - 1; i++) {
+        const x1 = toWorldX(ptsPlan[i].x);
+        const z1 = toWorldZ(ptsPlan[i].y);
+        const x2 = toWorldX(ptsPlan[i + 1].x);
+        const z2 = toWorldZ(ptsPlan[i + 1].y);
+
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const len = Math.hypot(dx, dz);
+        if (len < 0.5) continue;
+
+        const angle = Math.atan2(dx, dz);
+        const roadGeo = new THREE.BoxGeometry(widthUnits, 0.26, len + widthUnits * 0.45);
+        const seg = new THREE.Mesh(roadGeo, asphaltMat);
+        seg.position.set((x1 + x2) / 2, isCustom ? 0.22 : 0.16, (z1 + z2) / 2);
+        seg.rotation.y = angle;
+        seg.receiveShadow = true;
+        group.add(seg);
+
+        if (isMajor || isCustom) {
+          const dashCount = Math.max(1, Math.floor(len / 14));
+          const dashGeo = new THREE.PlaneGeometry(0.65, 6);
+          dashGeo.rotateX(-Math.PI / 2);
+          for (let d = 0; d < dashCount; d++) {
+            const t = (d + 0.5) / dashCount;
+            const dash = new THREE.Mesh(dashGeo, lineMat);
+            dash.position.set(x1 + dx * t, isCustom ? 0.37 : 0.31, z1 + dz * t);
+            dash.rotation.y = angle;
+            group.add(dash);
+          }
+        }
+      }
+      return group;
+    }
+
+    function build3DRoadNetwork() {
+      for (const r of subRoadPolylines) {
+        roadGroup.add(create3DRoadFromPolyline(r.pts, r.width, false, false));
+      }
+      for (const r of majorRoadPolylines) {
+        roadGroup.add(create3DRoadFromPolyline(r.pts, r.width, true, false));
+      }
+
+      const poleMat = new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.7, roughness: 0.3 });
+      const bulbMat = new THREE.MeshBasicMaterial({ color: '#FEF08A' });
+
+      const lampCoords = [];
+      for (let py = 360; py <= 2300; py += 220) {
+        lampCoords.push({ px: 1380, py });
+        lampCoords.push({ px: 1765, py });
+      }
+      for (let px = 260; px <= 2700; px += 240) {
+        lampCoords.push({ px, py: 2010 });
+      }
+
+      for (const lc of lampCoords) {
+        const wx = toWorldX(lc.px);
+        const wz = toWorldZ(lc.py);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 13, 6), poleMat);
+        pole.position.set(wx + 7.5, 6.5, wz);
+        roadGroup.add(pole);
+
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.85, 8, 8), bulbMat);
+        bulb.position.set(wx + 7.5, 13.2, wz);
+        roadGroup.add(bulb);
+        streetLights.push(bulb);
+      }
+    }
+
+    function buildInstancedCourtyardHouses() {
+      const positions = [];
+      const colors = ['#D6C7B2', '#C9B79C', '#DFD3C3', '#C4A484', '#BFA88E'];
+
+      for (let px = 215; px <= 2710; px += 66) {
+        for (let py = 335; py <= 3320; py += 74) {
+          if (px > 1335 && px < 1810) continue;
+          if (Math.abs(py - 2010) < 42 || Math.abs(py - 1160) < 34 || Math.abs(py - 2365) < 34) continue;
+          if (Math.abs(px - 585) < 34 || Math.abs(px - 2280) < 34) continue;
+          if (py > 2460 && (px < 260 || px > 680)) continue;
+          if (py < 300 && px > 570) continue;
+
+          const wx = toWorldX(px);
+          const wz = toWorldZ(py);
+          const tooClose = ALL_LANDMARKS.some(lm => Math.hypot(lm.wx - wx, lm.wz - wz) < Math.max(lm.ww, lm.wd) * 0.72 + 12);
+          if (tooClose) continue;
+
+          positions.push({ wx, wz, seed: (px * 13 + py * 7) % 100 });
+        }
+      }
+
+      const houseGeo = new THREE.BoxGeometry(15, 5.2, 13);
+      const houseMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0.05 });
+      housesInstancedMesh = new THREE.InstancedMesh(houseGeo, houseMat, positions.length);
+      housesInstancedMesh.castShadow = true;
+      housesInstancedMesh.receiveShadow = true;
+
+      const dummy = new THREE.Object3D();
+      const colorObj = new THREE.Color();
+
+      positions.forEach((pos, idx) => {
+        const scaleY = 0.85 + (pos.seed % 35) * 0.015;
+        dummy.position.set(pos.wx, (5.2 * scaleY) / 2, pos.wz);
+        dummy.scale.set(0.9 + (pos.seed % 20) * 0.01, scaleY, 0.9 + ((pos.seed * 3) % 20) * 0.01);
+        dummy.updateMatrix();
+        housesInstancedMesh.setMatrixAt(idx, dummy.matrix);
+
+        colorObj.set(colors[idx % colors.length]);
+        housesInstancedMesh.setColorAt(idx, colorObj);
+      });
+
+      housesInstancedMesh.instanceMatrix.needsUpdate = true;
+      if (housesInstancedMesh.instanceColor) housesInstancedMesh.instanceColor.needsUpdate = true;
+      scene.add(housesInstancedMesh);
+    }
+
+    function createLabelSprite(text, borderColor = '#F59E0B') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 96;
+      const ctx = canvas.getContext('2d');
+
+      const drawRR = (x, y, w, h, r) => {
+        if (typeof ctx.roundRect === 'function') {
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, r);
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+      };
+
+      ctx.fillStyle = 'rgba(10, 13, 20, 0.90)';
+      drawRR(16, 14, 480, 68, 18);
+      ctx.fill();
+
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = 'bold 26px Vazirmatn, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 256, 49);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(44, 8.2, 1);
+      return sprite;
+    }
+
+    function build3DLandmarks() {
+      const treeTrunkMat = new THREE.MeshStandardMaterial({ color: '#5C4033', roughness: 0.9 });
+      const treeCrownMat = new THREE.MeshStandardMaterial({ color: '#15803D', roughness: 0.8 });
+      const domeMat = new THREE.MeshStandardMaterial({ color: '#0D9488', roughness: 0.3, metalness: 0.35 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.25, metalness: 0.8 });
+
+      for (const lm of ALL_LANDMARKS) {
+        const g = new THREE.Group();
+        g.position.set(lm.wx, 0, lm.wz);
+        let mainMesh;
+
+        if (lm.cat === 'grand_mosque' || lm.cat === 'mosque') {
+          const isGrand = lm.cat === 'grand_mosque';
+          const bodyMat = new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.65 });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww, lm.wh * 0.55, lm.wd), bodyMat);
+          mainMesh.position.y = (lm.wh * 0.55) / 2;
+          mainMesh.castShadow = true;
+          mainMesh.receiveShadow = true;
+          g.add(mainMesh);
+
+          const domeR = Math.min(lm.ww, lm.wd) * (isGrand ? 0.32 : 0.28);
+          const dome = new THREE.Mesh(new THREE.SphereGeometry(domeR, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), domeMat);
+          dome.position.y = lm.wh * 0.55;
+          g.add(dome);
+
+          const offsets = isGrand
+            ? [[-lm.ww * 0.44, -lm.wd * 0.44], [lm.ww * 0.44, -lm.wd * 0.44], [-lm.ww * 0.44, lm.wd * 0.44], [lm.ww * 0.44, lm.wd * 0.44]]
+            : [[-lm.ww * 0.42, -lm.wd * 0.42], [lm.ww * 0.42, -lm.wd * 0.42]];
+          offsets.forEach(([ox, oz]) => {
+            const minH = lm.wh * (isGrand ? 1.55 : 1.25);
+            const min = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.5, minH, 10), bodyMat);
+            min.position.set(ox, minH / 2, oz);
+            min.castShadow = true;
+            g.add(min);
+
+            const cap = new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.2, 10), goldMat);
+            cap.position.set(ox, minH + 1.6, oz);
+            g.add(cap);
+          });
+        } else if (lm.cat === 'hospital') {
+          const hospMat = new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.6 });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww, lm.wh, lm.wd), hospMat);
+          mainMesh.position.y = lm.wh / 2;
+          mainMesh.castShadow = true;
+          mainMesh.receiveShadow = true;
+          g.add(mainMesh);
+
+          const redMat = new THREE.MeshBasicMaterial({ color: '#DC2626' });
+          const bar1 = new THREE.Mesh(new THREE.BoxGeometry(14, 0.6, 4), redMat);
+          const bar2 = new THREE.Mesh(new THREE.BoxGeometry(4, 0.6, 14), redMat);
+          bar1.position.y = lm.wh + 0.3;
+          bar2.position.y = lm.wh + 0.3;
+          g.add(bar1, bar2);
+        } else if (lm.cat === 'stadium') {
+          const pitchMat = new THREE.MeshStandardMaterial({ color: '#15803D', roughness: 0.85 });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww, 0.8, lm.wd), pitchMat);
+          mainMesh.position.y = 0.4;
+          mainMesh.receiveShadow = true;
+          g.add(mainMesh);
+
+          const lineM = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
+          const ring = new THREE.Mesh(new THREE.RingGeometry(6, 6.8, 24), lineM);
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.y = 0.85;
+          g.add(ring);
+
+          const standMat = new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.7 });
+          const standN = new THREE.Mesh(new THREE.BoxGeometry(lm.ww * 0.9, 6.5, 6), standMat);
+          standN.position.set(0, 3.25, -lm.wd * 0.46);
+          const standS = standN.clone();
+          standS.position.z = lm.wd * 0.46;
+          g.add(standN, standS);
+        } else if (lm.cat === 'park') {
+          const grassMat = new THREE.MeshStandardMaterial({ color: '#166534', roughness: 0.9 });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww, 0.7, lm.wd), grassMat);
+          mainMesh.position.y = 0.35;
+          mainMesh.receiveShadow = true;
+          g.add(mainMesh);
+
+          const treeOffsets = [[-0.3, -0.25], [0.3, -0.25], [-0.3, 0.25], [0.3, 0.25], [0, -0.3], [0, 0.3]];
+          treeOffsets.forEach(([ox, oz]) => {
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.8, 4.5, 6), treeTrunkMat);
+            trunk.position.set(lm.ww * ox, 2.5, lm.wd * oz);
+            const crown = new THREE.Mesh(new THREE.SphereGeometry(4.2, 10, 8), treeCrownMat);
+            crown.position.set(lm.ww * ox, 6.8, lm.wd * oz);
+            crown.castShadow = true;
+            g.add(trunk, crown);
+          });
+
+          if (lm.uid === '26') {
+            const fount = new THREE.Mesh(
+              new THREE.CylinderGeometry(7, 7.5, 1.8, 16),
+              new THREE.MeshStandardMaterial({ color: '#38BDF8', roughness: 0.2 })
+            );
+            fount.position.y = 1.1;
+            g.add(fount);
+          }
+        } else if (lm.cat === 'water') {
+          const tankMat = new THREE.MeshStandardMaterial({ color: '#0284C7', roughness: 0.4, metalness: 0.3 });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww * 0.7, 4, lm.wd * 0.7), tankMat);
+          mainMesh.position.y = 2;
+          g.add(mainMesh);
+
+          if (lm.uid === '13') {
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.2, 18, 10), new THREE.MeshStandardMaterial({ color: '#CBD5E1' }));
+            stem.position.y = 9;
+            const bowl = new THREE.Mesh(new THREE.CylinderGeometry(7, 5.5, 6, 14), tankMat);
+            bowl.position.y = 20;
+            g.add(stem, bowl);
+          }
+        } else if (lm.cat === 'tower') {
+          const towerMat = new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.55 });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww, lm.wh, lm.wd), towerMat);
+          mainMesh.position.y = lm.wh / 2;
+          mainMesh.castShadow = true;
+          mainMesh.receiveShadow = true;
+          g.add(mainMesh);
+
+          const winMat = new THREE.MeshBasicMaterial({ color: '#334155' });
+          buildingWindowMats.push(winMat);
+          for (let wy = 4; wy < lm.wh - 2; wy += 4.5) {
+            const band = new THREE.Mesh(new THREE.BoxGeometry(lm.ww + 0.4, 1.4, lm.wd + 0.4), winMat);
+            band.position.y = wy;
+            g.add(band);
+          }
+        } else if (lm.cat === 'cemetery') {
+          const cemMat = new THREE.MeshStandardMaterial({ color: '#57534E', roughness: 0.95 });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww, 1.2, lm.wd), cemMat);
+          mainMesh.position.y = 0.6;
+          mainMesh.receiveShadow = true;
+          g.add(mainMesh);
+        } else {
+          const bMat = new THREE.MeshStandardMaterial({
+            color: lm.cat === 'satellite_pin' ? '#1E293B' : '#E2E8F0',
+            roughness: 0.65
+          });
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(lm.ww, lm.wh, lm.wd), bMat);
+          mainMesh.position.y = lm.wh / 2;
+          mainMesh.castShadow = true;
+          mainMesh.receiveShadow = true;
+          g.add(mainMesh);
+
+          const roofTrim = new THREE.Mesh(
+            new THREE.BoxGeometry(lm.ww + 0.6, 1.1, lm.wd + 0.6),
+            new THREE.MeshStandardMaterial({ color: lm.color })
+          );
+          roofTrim.position.y = lm.wh + 0.3;
+          g.add(roofTrim);
+        }
+
+        const sprite = createLabelSprite(`${lm.badge}: ${lm.name}`, lm.color);
+        sprite.position.y = lm.wh + 14;
+        g.add(sprite);
+
+        mainMesh.userData.landmark = lm;
+        clickableMeshes.push(mainMesh);
+        landmarkGroup.add(g);
+      }
+    }
+
+    function build3DSuvVehicle() {
+      carGroup = new THREE.Group();
+      carGroup.position.set(toWorldX(690), 0.35, toWorldZ(1760));
+
+      const bodyMat = new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.25, metalness: 0.45 });
+      const cabinMat = new THREE.MeshStandardMaterial({ color: '#1E293B', roughness: 0.15, metalness: 0.8 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.6 });
+
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(6.8, 2.3, 14.2), bodyMat);
+      chassis.position.y = 2.0;
+      chassis.castShadow = true;
+      carGroup.add(chassis);
+
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(6.0, 2.0, 8.6), cabinMat);
+      cabin.position.set(0, 3.8, -0.8);
+      cabin.castShadow = true;
+      carGroup.add(cabin);
+
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.35, 8.2), bodyMat);
+      roof.position.set(0, 4.9, -0.8);
+      carGroup.add(roof);
+
+      const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(7.0, 1.1, 1.0), trimMat);
+      frontBumper.position.set(0, 1.4, 7.1);
+      carGroup.add(frontBumper);
+
+      const headMat = new THREE.MeshBasicMaterial({ color: '#FEF08A' });
+      const hlL = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.6, 0.3), headMat);
+      hlL.position.set(-2.3, 2.2, 7.15);
+      const hlR = hlL.clone();
+      hlR.position.x = 2.3;
+      carGroup.add(hlL, hlR);
+
+      carHeadlightL = new THREE.SpotLight('#FEF3C7', 0, 160, Math.PI / 5, 0.45, 1.2);
+      carHeadlightL.position.set(0, 2.6, 7.0);
+      carHeadlightL.target.position.set(0, 0, 45);
+      carGroup.add(carHeadlightL);
+      carGroup.add(carHeadlightL.target);
+
+      brakeLightMat = new THREE.MeshBasicMaterial({ color: '#991B1B' });
+      const blL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.65, 0.3), brakeLightMat);
+      blL.position.set(-2.3, 2.3, -7.15);
+      const blR = blL.clone();
+      blR.position.x = 2.3;
+      carGroup.add(blL, blR);
+
+      const wheelGeo = new THREE.CylinderGeometry(1.25, 1.25, 1.0, 14);
+      wheelGeo.rotateZ(Math.PI / 2);
+      const wheelMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.8 });
+
+      wheelFL = new THREE.Mesh(wheelGeo, wheelMat);
+      wheelFL.position.set(-3.4, 1.25, 4.4);
+      wheelFR = wheelFL.clone();
+      wheelFR.position.x = 3.4;
+      wheelRL = wheelFL.clone();
+      wheelRL.position.z = -4.4;
+      wheelRR = wheelFR.clone();
+      wheelRR.position.z = -4.4;
+
+      carGroup.add(wheelFL, wheelFR, wheelRL, wheelRR);
+      scene.add(carGroup);
+    }
+
+    function buildGpsAndSelectionIndicators() {
+      gpsArrowGroup = new THREE.Group();
+      const arrowMat = new THREE.MeshStandardMaterial({
+        color: '#F59E0B',
+        emissive: '#D97706',
+        emissiveIntensity: 0.6,
+        roughness: 0.25,
+        metalness: 0.7
+      });
+      const shaft = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.7, 5.5), arrowMat);
+      const head = new THREE.Mesh(new THREE.ConeGeometry(2.6, 4.2, 4), arrowMat);
+      head.rotation.x = Math.PI / 2;
+      head.position.z = 4.6;
+      gpsArrowGroup.add(shaft, head);
+      gpsArrowGroup.position.y = 11.5;
+      scene.add(gpsArrowGroup);
+
+      targetBeaconGroup = new THREE.Group();
+      const ringMesh = new THREE.Mesh(
+        new THREE.RingGeometry(12, 16, 32),
+        new THREE.MeshBasicMaterial({ color: '#F59E0B', side: THREE.DoubleSide })
+      );
+      ringMesh.rotation.x = -Math.PI / 2;
+      ringMesh.position.y = 0.45;
+
+      const beamMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(6, 12, 75, 20, 1, true),
+        new THREE.MeshBasicMaterial({ color: '#F59E0B', transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+      );
+      beamMesh.position.y = 37.5;
+      targetBeaconGroup.add(ringMesh, beamMesh);
+      scene.add(targetBeaconGroup);
+
+      selectionRingMesh = new THREE.Mesh(
+        new THREE.RingGeometry(18, 22, 32),
+        new THREE.MeshBasicMaterial({ color: '#38BDF8', side: THREE.DoubleSide })
+      );
+      selectionRingMesh.rotation.x = -Math.PI / 2;
+      selectionRingMesh.position.y = 0.5;
+      selectionRingMesh.visible = false;
+      scene.add(selectionRingMesh);
+    }
+
+    /* ============================================================================
+       3. PHYSICS, AUDIO, DRIVING SIMULATION
+       ============================================================================ */
+    const carPhysics = {
+      heading: 0,
+      speed: 0,
+      maxSpeed: 165,
+      reverseMax: -65,
+      accel: 120,
+      brake: 210,
+      friction: 52,
+      steerAngle: 0
+    };
+
+    const keys = {};
+    const touchCtrl = { left: false, right: false, gas: false, brake: false, drift: false };
+
+    let audioCtx = null, engineOsc = null, engineGain = null;
+
+    function initAudio() {
+      if (audioCtx) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        engineOsc = audioCtx.createOscillator();
+        engineGain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 180;
+        engineOsc.type = 'sawtooth';
+        engineOsc.frequency.value = 48;
+        engineGain.gain.value = 0;
+        engineOsc.connect(filter);
+        filter.connect(engineGain);
+        engineGain.connect(audioCtx.destination);
+        engineOsc.start();
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      initAudio();
+      appState.audioEnabled = !appState.audioEnabled;
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      document.getElementById('svgAudioOn').classList.toggle('hidden', !appState.audioEnabled);
+      document.getElementById('svgAudioOff').classList.toggle('hidden', appState.audioEnabled);
+      if (!appState.audioEnabled && engineGain) engineGain.gain.value = 0;
+      showToast(appState.audioEnabled ? 'صدای موتور و هشدارها فعال شد' : 'صدا قطع شد', 'info');
+    }
+
+    function playSuccessChime() {
+      if (!appState.audioEnabled || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.1);
+        osc.frequency.setValueAtTime(783.99, now + 0.2);
+        g.gain.setValueAtTime(0.14, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.52);
+      } catch (e) {}
+    }
+
+    function getActiveGpsTarget() {
+      if (appState.navType === 'mission') {
+        const step = integratedMission[appState.missionIndex];
+        return step ? ALL_LANDMARKS.find(l => l.uid === step.key) || null : null;
+      }
+      if (appState.navType === 'custom') {
+        return appState.customTarget;
+      }
+      return null;
+    }
+
+    function updateDrivingSimulation(dt) {
+      const gas = keys['ArrowUp'] || keys['KeyW'] || touchCtrl.gas;
+      const brake = keys['ArrowDown'] || keys['KeyS'] || touchCtrl.brake;
+      const left = keys['ArrowLeft'] || keys['KeyA'] || touchCtrl.left;
+      const right = keys['ArrowRight'] || keys['KeyD'] || touchCtrl.right;
+      const drift = keys['Space'] || touchCtrl.drift;
+
+      brakeLightMat.color.set((brake || drift) ? '#FF2A2A' : '#991B1B');
+
+      if (gas) {
+        carPhysics.speed += carPhysics.accel * dt;
+      } else if (brake) {
+        if (carPhysics.speed > 5) {
+          carPhysics.speed -= carPhysics.brake * dt;
+        } else {
+          carPhysics.speed -= carPhysics.accel * 0.65 * dt;
+        }
+      } else {
+        if (Math.abs(carPhysics.speed) < carPhysics.friction * dt) {
+          carPhysics.speed = 0;
+        } else {
+          carPhysics.speed -= Math.sign(carPhysics.speed) * carPhysics.friction * dt;
+        }
+      }
+
+      if (drift) carPhysics.speed *= Math.pow(0.22, dt);
+      carPhysics.speed = Math.max(carPhysics.reverseMax, Math.min(carPhysics.maxSpeed, carPhysics.speed));
+
+      let targetSteer = 0;
+      if (left) targetSteer += 1;
+      if (right) targetSteer -= 1;
+      carPhysics.steerAngle += (targetSteer - carPhysics.steerAngle) * Math.min(1, dt * 11);
+
+      const speedFactor = Math.min(1, Math.abs(carPhysics.speed) / 45);
+      const revSign = carPhysics.speed >= 0 ? 1 : -1;
+      const driftBoost = drift ? 1.38 : 1.0;
+
+      if (Math.abs(carPhysics.speed) > 1.2) {
+        carPhysics.heading += carPhysics.steerAngle * 2.45 * driftBoost * speedFactor * revSign * dt;
+      }
+
+      carGroup.position.x += Math.sin(carPhysics.heading) * carPhysics.speed * dt;
+      carGroup.position.z += Math.cos(carPhysics.heading) * carPhysics.speed * dt;
+
+      carGroup.position.x = Math.max(-560, Math.min(560, carGroup.position.x));
+      carGroup.position.z = Math.max(-660, Math.min(660, carGroup.position.z));
+      carGroup.rotation.y = carPhysics.heading;
+
+      wheelFL.rotation.y = carPhysics.steerAngle * 0.42;
+      wheelFR.rotation.y = carPhysics.steerAngle * 0.42;
+      const spin = carPhysics.speed * dt * 0.8;
+      [wheelFL, wheelFR, wheelRL, wheelRR].forEach(w => (w.rotation.x += spin));
+
+      const kmh = Math.round(Math.abs(carPhysics.speed) * 0.58);
+      const spEl = document.getElementById('hudSpeedNum');
+      if (spEl) spEl.textContent = kmh;
+
+      const nearBlock = blocksData.find(b =>
+        Math.hypot(toWorldX(b.px) - carGroup.position.x, toWorldZ(b.py) - carGroup.position.z) < 140
+      );
+      const zoneEl = document.getElementById('hudZoneName');
+      if (zoneEl) {
+        zoneEl.textContent = nearBlock ? `محوطه ${nearBlock.label} شهرک` : 'بلوارهای شهرک حاجی فضل احمد عمر';
+      }
+
+      const target = getActiveGpsTarget();
+      if (target) {
+        gpsArrowGroup.visible = true;
+        gpsArrowGroup.position.set(carGroup.position.x, 12 + Math.sin(Date.now() * 0.006) * 1.1, carGroup.position.z);
+        const dx = target.wx - carGroup.position.x;
+        const dz = target.wz - carGroup.position.z;
+        gpsArrowGroup.rotation.y = Math.atan2(dx, dz);
+
+        targetBeaconGroup.visible = true;
+        targetBeaconGroup.position.set(target.wx, 0, target.wz);
+
+        const distMeters = Math.hypot(dx, dz) * METERS_PER_UNIT;
+        document.getElementById('hudDistVal').textContent = `${Math.round(distMeters)} m`;
+
+        if (distMeters <= 42) {
+          playSuccessChime();
+          if (appState.navType === 'mission') {
+            appState.score += 100;
+            if (appState.missionIndex < integratedMission.length - 1) {
+              appState.missionIndex++;
+              syncMissionHud();
+              showToast(`بازرسی «${target.name}» تکمیل شد! (+۱۰۰ امتیاز)`, 'success');
+            } else {
+              syncMissionHud();
+              const sec = Math.floor((Date.now() - appState.startTime) / 1000);
+              document.getElementById('victoryScore').textContent = appState.score;
+              document.getElementById('victoryTime').textContent =
+                `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+              document.getElementById('missionVictoryModal').classList.remove('hidden');
+              appState.navType = 'free';
+            }
+          } else if (appState.navType === 'custom') {
+            showToast(`به مقصد «${target.name}» رسیدید!`, 'success');
+            appState.customTarget = null;
+            setNavType('free');
+          }
+        }
+      } else {
+        gpsArrowGroup.visible = false;
+        targetBeaconGroup.visible = false;
+        document.getElementById('hudDistVal').textContent = 'آزاد';
+      }
+
+      if (audioCtx && engineOsc && engineGain) {
+        if (appState.audioEnabled && appState.mode === 'drive') {
+          const ratio = Math.min(1, Math.abs(carPhysics.speed) / carPhysics.maxSpeed);
+          engineOsc.frequency.setTargetAtTime(45 + ratio * 92, audioCtx.currentTime, 0.05);
+          engineGain.gain.setTargetAtTime(0.03 + ratio * 0.05, audioCtx.currentTime, 0.08);
+        } else {
+          engineGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08);
+        }
+      }
+    }
+
+    function updateCamera(dt) {
+      if (appState.mode === 'drive') {
+        const cx = carGroup.position.x;
+        const cz = carGroup.position.z;
+        const h = carPhysics.heading;
+
+        if (appState.driveCamMode === 0) {
+          const desiredPos = new THREE.Vector3(cx - Math.sin(h) * 44, 24, cz - Math.cos(h) * 44);
+          camera.position.lerp(desiredPos, Math.min(1, dt * 7));
+          camera.lookAt(cx + Math.sin(h) * 24, 5, cz + Math.cos(h) * 24);
+        } else if (appState.driveCamMode === 1) {
+          camera.position.set(cx + Math.sin(h) * 2.5, 6.2, cz + Math.cos(h) * 2.5);
+          camera.lookAt(cx + Math.sin(h) * 45, 5.2, cz + Math.cos(h) * 45);
+        } else {
+          const desiredPos = new THREE.Vector3(cx, 185, cz - 14);
+          camera.position.lerp(desiredPos, Math.min(1, dt * 8));
+          camera.lookAt(cx, 0, cz);
+        }
+      } else {
+        const tiltRad = THREE.MathUtils.degToRad(appState.orbitTiltDeg);
+        const horiz = appState.orbitDist * Math.cos(tiltRad);
+        const vert = Math.max(18, appState.orbitDist * Math.sin(tiltRad));
+
+        const desiredPos = new THREE.Vector3(
+          appState.orbitTarget.x + Math.sin(appState.orbitYaw) * horiz,
+          vert,
+          appState.orbitTarget.z + Math.cos(appState.orbitYaw) * horiz
+        );
+        camera.position.lerp(desiredPos, Math.min(1, dt * 10));
+        camera.lookAt(appState.orbitTarget);
+      }
+    }
+
+    /* ============================================================================
+       4. UI HELPERS
+       ============================================================================ */
+    function showToast(msg, tone = 'info') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      const border = tone === 'success'
+        ? 'border-emerald-400/75 text-emerald-200'
+        : tone === 'warn'
+        ? 'border-amber-400/75 text-amber-200'
+        : 'border-sky-400/65 text-slate-100';
+      el.className = `glass-panel px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${border} shadow-2xl transition-all duration-300 opacity-0 -translate-y-2 text-center`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', '-translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2700);
+    }
+
+    function switchAppMode(mode) {
+      appState.mode = mode;
+
+      const tDrive = document.getElementById('tabModeDrive');
+      const tExp = document.getElementById('tabModeExplore');
+      const tSurv = document.getElementById('tabModeSurvey');
+      const inactive = 'px-2.5 py-1.5 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-amber-300';
+      const active = 'px-2.5 py-1.5 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 shadow-md';
+
+      tDrive.className = mode === 'drive' ? active : inactive;
+      tExp.className = mode === 'explore' ? active : inactive;
+      tSurv.className = mode === 'survey' ? active : inactive;
+
+      document.getElementById('drivingHudLayer').classList.toggle('hidden', mode !== 'drive');
+      document.getElementById('surveyPanel').classList.toggle('hidden', mode !== 'survey');
+      document.getElementById('tiltControlWrap').classList.toggle('hidden', mode === 'drive');
+
+      if (mode === 'explore') {
+        appState.orbitTarget.set(carGroup.position.x, 0, carGroup.position.z);
+        showToast('حالت گشت آزاد سه‌بعدی: با ماوس یا لمس بچرخانید و روی ساختمان‌ها کلیک کنید', 'info');
+      } else if (mode === 'survey') {
+        appState.orbitTiltDeg = 78;
+        document.getElementById('cameraTiltSlider').value = 78;
+        document.getElementById('tiltAngleVal').textContent = '78°';
+        setSurveySubMode('drawRoad');
+      }
+    }
+
+    function setPlanBlend(val) {
+      const pct = Number(val);
+      appState.planOpacity = pct / 100;
+      if (planOverlayMat) planOverlayMat.opacity = appState.planOpacity;
+      document.getElementById('blendPercentBadge').textContent = `${pct}% پلان`;
+    }
+
+    function applyLayerPreset(preset) {
+      const pH = document.getElementById('presetHybrid');
+      const pS = document.getElementById('presetSat');
+      const pC = document.getElementById('presetCad');
+      const offCls = 'py-1 px-1.5 rounded-lg text-[10px] font-semibold bg-slate-900/90 text-slate-200 border border-slate-700 hover:border-amber-400 transition';
+      const onCls = 'py-1 px-1.5 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 transition';
+
+      pH.className = preset === 'hybrid' ? onCls : offCls;
+      pS.className = preset === 'satellite' ? onCls : offCls;
+      pC.className = preset === 'cad' ? onCls : offCls;
+
+      if (preset === 'hybrid') {
+        document.getElementById('planBlendSlider').value = 45;
+        setPlanBlend(45);
+        appState.showHouses = true;
+        housesInstancedMesh.visible = true;
+        document.getElementById('btnToggleHouses').textContent = 'خانه‌های رهایشی: نمایش';
+      } else if (preset === 'satellite') {
+        document.getElementById('planBlendSlider').value = 0;
+        setPlanBlend(0);
+      } else if (preset === 'cad') {
+        document.getElementById('planBlendSlider').value = 96;
+        setPlanBlend(96);
+      }
+    }
+
+    function toggleResidentialHouses() {
+      appState.showHouses = !appState.showHouses;
+      housesInstancedMesh.visible = appState.showHouses;
+      document.getElementById('btnToggleHouses').textContent =
+        appState.showHouses ? 'خانه‌های رهایشی: نمایش' : 'خانه‌های رهایشی: مخفی';
+    }
+
+    function setExploreTilt(deg) {
+      appState.orbitTiltDeg = Number(deg);
+      document.getElementById('tiltAngleVal').textContent = `${deg}°`;
+    }
+
+    function cycleLightingMode() {
+      const order = ['day', 'sunset', 'night'];
+      appState.lighting = order[(order.indexOf(appState.lighting) + 1) % order.length];
+
+      const iconEl = document.getElementById('lightingIcon');
+      const lblEl = document.getElementById('lightingLabel');
+
+      if (appState.lighting === 'day') {
+        scene.background.set('#7895B2');
+        scene.fog.color.set('#8BA4BD');
+        ambientLight.intensity = 0.85;
+        sunLight.color.set('#FFF7ED');
+        sunLight.intensity = 1.15;
+        sunLight.position.set(360, 520, 280);
+        carHeadlightL.intensity = 0;
+        buildingWindowMats.forEach(m => m.color.set('#334155'));
+        iconEl.textContent = '☀️';
+        lblEl.textContent = 'روز روشن';
+      } else if (appState.lighting === 'sunset') {
+        scene.background.set('#C26D4A');
+        scene.fog.color.set('#B4533C');
+        ambientLight.intensity = 0.55;
+        sunLight.color.set('#FB923C');
+        sunLight.intensity = 0.95;
+        sunLight.position.set(-480, 170, 220);
+        carHeadlightL.intensity = 1.2;
+        buildingWindowMats.forEach(m => m.color.set('#FDE047'));
+        iconEl.textContent = '🌇';
+        lblEl.textContent = 'غروب مزار شریف';
+      } else {
+        scene.background.set('#070A12');
+        scene.fog.color.set('#090D16');
+        ambientLight.intensity = 0.25;
+        sunLight.color.set('#64748B');
+        sunLight.intensity = 0.22;
+        carHeadlightL.intensity = 2.8;
+        buildingWindowMats.forEach(m => m.color.set('#FEF08A'));
+        iconEl.textContent = '🌙';
+        lblEl.textContent = 'شب (چراغ روشن)';
+      }
+    }
+
+    function cycleDriveCamera() {
+      appState.driveCamMode = (appState.driveCamMode + 1) % 3;
+      const names = ['سوم‌شخص (C)', 'کاپوت راننده (C)', 'پهپاد عمودی (C)'];
+      const btn = document.getElementById('btnCamAngle');
+      if (btn) btn.textContent = `دوربین: ${names[appState.driveCamMode]}`;
+      showToast(`زاویه دوربین: ${names[appState.driveCamMode]}`, 'info');
+    }
+
+    function resetCarToRoad() {
+      carGroup.position.set(toWorldX(1380), 0.35, toWorldZ(1360));
+      carPhysics.heading = 0;
+      carPhysics.speed = 0;
+      showToast('موتر به بلوار مرکزی شهرک بازگردانده شد', 'info');
+    }
+
+    function setNavType(type) {
+      if (type === 'custom' && !appState.customTarget) return;
+
+      appState.navType = type;
+      const bM = document.getElementById('btnNavMission');
+      const bF = document.getElementById('btnNavFree');
+      const hLbl = document.getElementById('gpsHeaderLabel');
+
+      if (type === 'mission') {
+        bM.className = 'px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold';
+        bF.className = 'px-2 py-0.5 rounded text-slate-300 hover:text-white';
+        hLbl.textContent = 'مأموریت ۱۰ مرحله‌ای بازرسی شهرک';
+        syncMissionHud();
+      } else if (type === 'custom') {
+        bF.className = 'px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold';
+        bM.className = 'px-2 py-0.5 rounded text-slate-300 hover:text-white';
+        hLbl.textContent = 'مسیریابی انتخابی کاربر';
+        document.getElementById('hudMissionTitle').textContent = `مقصد: ${appState.customTarget.name}`;
+        document.getElementById('hudMissionDesc').textContent = appState.customTarget.desc;
+      } else {
+        appState.navType = 'free';
+        bF.className = 'px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold';
+        bM.className = 'px-2 py-0.5 rounded text-slate-300 hover:text-white';
+        hLbl.textContent = 'گشت آزاد در شهرک حاجی فضل احمد عمر';
+        document.getElementById('hudMissionTitle').textContent = 'رانندگی آزاد در سرک‌های پلان و ستلایت';
+        document.getElementById('hudMissionDesc').textContent = 'تمام بلاک‌های ۱ تا ۷ و ۳۲ کاربری شهرک باز هستند.';
+      }
+    }
+
+    function syncMissionHud() {
+      if (appState.navType !== 'mission') return;
+      const st = integratedMission[appState.missionIndex];
+      if (!st) return;
+      document.getElementById('hudMissionTitle').textContent = st.title;
+      document.getElementById('hudMissionDesc').textContent = st.desc;
+      document.getElementById('hudStageVal').textContent = `${appState.missionIndex + 1} / ${integratedMission.length}`;
+      document.getElementById('hudScoreVal').textContent = appState.score;
+    }
+
+    function restartMission() {
+      document.getElementById('missionVictoryModal').classList.add('hidden');
+      appState.missionIndex = 0;
+      appState.score = 0;
+      appState.startTime = Date.now();
+      carGroup.position.set(toWorldX(690), 0.35, toWorldZ(1760));
+      carPhysics.heading = 0;
+      carPhysics.speed = 0;
+      setNavType('mission');
+    }
+
+    function closeVictoryModal() {
+      document.getElementById('missionVictoryModal').classList.add('hidden');
+      setNavType('free');
+    }
+
+    /* ============================================================================
+       5. DIRECTORY DRAWER & LANDMARK POPUP
+       ============================================================================ */
+    function toggleDirectoryDrawer(force) {
+      const el = document.getElementById('directoryDrawer');
+      const show = typeof force === 'boolean' ? force : el.classList.contains('hidden');
+      el.classList.toggle('hidden', !show);
+      if (show) renderDirectoryList(document.getElementById('directorySearch').value);
+    }
+
+    function switchDirectoryTab(tab) {
+      appState.dirTab = tab;
+      const b32 = document.getElementById('dirTab32');
+      const bSat = document.getElementById('dirTabSat');
+      b32.className = tab === 'plan32'
+        ? 'py-1.5 rounded-xl text-[11px] font-bold bg-amber-500 text-slate-950 transition'
+        : 'py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900 text-slate-200 border border-slate-700 transition';
+      bSat.className = tab === 'sat6'
+        ? 'py-1.5 rounded-xl text-[11px] font-bold bg-sky-400 text-slate-950 transition'
+        : 'py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900 text-slate-200 border border-slate-700 transition';
+      renderDirectoryList(document.getElementById('directorySearch').value);
+    }
+
+    function renderDirectoryList(query = '') {
+      const body = document.getElementById('directoryListBody');
+      body.innerHTML = '';
+      const q = (query || '').trim();
+
+      const pool = appState.dirTab === 'plan32'
+        ? ALL_LANDMARKS.filter(l => l.source === 'پلان تفصیلی')
+        : ALL_LANDMARKS.filter(l => l.source === 'نقشه ستلایت');
+
+      const filtered = pool.filter(item =>
+        !q || item.name.includes(q) || item.badge.includes(q) || item.block.includes(q)
+      );
+
+      for (const item of filtered) {
+        const card = document.createElement('div');
+        card.className = 'p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/95 border border-slate-800 flex items-center justify-between gap-2 transition';
+        card.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-1 rounded-lg text-[10px] font-black text-slate-950 shrink-0" style="background:${item.color}">
+              ${item.badge}
+            </span>
+            <div class="truncate">
+              <div class="text-xs font-bold text-white truncate">${item.name}</div>
+              <div class="text-[10px] text-slate-400 truncate">${item.block}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="selectLandmarkByUid('${item.uid}', true)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-sky-900/70 text-sky-300 text-[10px] font-bold border border-slate-700">
+              نمایش ۳D
+            </button>
+            <button onclick="routeGpsToUid('${item.uid}')" class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-extrabold">
+              رانندگی
+            </button>
+          </div>
+        `;
+        body.appendChild(card);
+      }
+    }
+
+    function flyToBlock(num) {
+      const blk = blocksData.find(b => b.num === num);
+      if (!blk) return;
+      toggleDirectoryDrawer(false);
+      switchAppMode('explore');
+      appState.orbitTarget.set(toWorldX(blk.px), 0, toWorldZ(blk.py));
+      appState.orbitDist = 260;
+      appState.orbitTiltDeg = 48;
+      document.getElementById('cameraTiltSlider').value = 48;
+      document.getElementById('tiltAngleVal').textContent = '48°';
+      showToast(`${blk.label}: ${blk.desc}`, 'info');
+    }
+
+    function selectLandmarkByUid(uid, flyCam = false) {
+      const lm = ALL_LANDMARKS.find(l => l.uid === uid);
+      if (!lm) return;
+      appState.selectedLandmark = lm;
+      toggleDirectoryDrawer(false);
+
+      selectionRingMesh.visible = true;
+      selectionRingMesh.position.set(lm.wx, 0.6, lm.wz);
+      const rScale = Math.max(lm.ww, lm.wd) / 28;
+      selectionRingMesh.scale.set(rScale, rScale, 1);
+
+      document.getElementById('popupBadge').textContent = lm.badge;
+      document.getElementById('popupSourceTag').textContent = lm.source;
+      document.getElementById('popupTitle').textContent = lm.name;
+      document.getElementById('popupDesc').textContent = lm.desc;
+      document.getElementById('landmarkPopupCard').classList.remove('hidden');
+
+      if (flyCam) {
+        switchAppMode('explore');
+        appState.orbitTarget.set(lm.wx, 0, lm.wz);
+        appState.orbitDist = 140;
+        appState.orbitTiltDeg = 38;
+        document.getElementById('cameraTiltSlider').value = 38;
+        document.getElementById('tiltAngleVal').textContent = '38°';
+      }
+    }
+
+    function closeLandmarkPopup() {
+      document.getElementById('landmarkPopupCard').classList.add('hidden');
+      if (selectionRingMesh) selectionRingMesh.visible = false;
+      appState.selectedLandmark = null;
+    }
+
+    function focusSelectedLandmark3D() {
+      const lm = appState.selectedLandmark;
+      if (!lm) return;
+      document.getElementById('landmarkPopupCard').classList.add('hidden');
+      switchAppMode('explore');
+      appState.orbitTarget.set(lm.wx, Math.max(2, lm.wh * 0.4), lm.wz);
+      appState.orbitDist = 150;
+      appState.orbitTiltDeg = 40;
+      document.getElementById('cameraTiltSlider').value = 40;
+      document.getElementById('tiltAngleVal').textContent = '40°';
+      selectionRingMesh.visible = true;
+      selectionRingMesh.position.set(lm.wx, 0.6, lm.wz);
+    }
+
+    function routeGpsToUid(uid) {
+      const lm = ALL_LANDMARKS.find(l => l.uid === uid);
+      if (!lm) return;
+      appState.customTarget = lm;
+      toggleDirectoryDrawer(false);
+      closeLandmarkPopup();
+      switchAppMode('drive');
+      setNavType('custom');
+      showToast(`مسیریابی GPS به «${lm.name}» فعال شد`, 'success');
+    }
+
+    function driveToSelectedLandmark() {
+      const lm = appState.selectedLandmark;
+      if (!lm) return;
+      appState.customTarget = lm;
+      document.getElementById('landmarkPopupCard').classList.add('hidden');
+
+      const startZ = Math.max(-640, Math.min(640, lm.wz + 80));
+      const startX = Math.max(-540, Math.min(540, lm.wx));
+      carGroup.position.set(startX, 0.35, startZ);
+      carPhysics.heading = Math.PI;
+      carPhysics.speed = 0;
+
+      switchAppMode('drive');
+      setNavType('custom');
+      showToast(`به سمت «${lm.name}» حرکت کنید`, 'info');
+    }
+
+    /* ============================================================================
+       6. SURVEY TOOLS
+       ============================================================================ */
+    function setSurveySubMode(mode) {
+      appState.surveySubMode = mode;
+      const bR = document.getElementById('btnSubDrawRoad');
+      const bM = document.getElementById('btnSubMeasure');
+      const onR = 'py-1.5 px-2.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition';
+      const onM = 'py-1.5 px-2.5 rounded-xl text-xs font-bold bg-sky-400 text-slate-950 transition';
+      const off = 'py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-sky-400 transition';
+      bR.className = mode === 'drawRoad' ? onR : off;
+      bM.className = mode === 'measure' ? onM : off;
+      updateSurveyVisuals();
+    }
+
+    function disposeGroupChildren(g) {
+      while (g.children.length) {
+        const c = g.children.pop();
+        c.traverse(o => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose());
+        });
+      }
+    }
+
+    function updateSurveyVisuals() {
+      if (!surveyGroup) return;
+      disposeGroupChildren(surveyGroup);
+
+      const markerGeo = new THREE.SphereGeometry(1.8, 10, 8);
+      const drawPath = (ptsPlan, color) => {
+        if (!ptsPlan.length) return;
+        const vecs = ptsPlan.map(p => new THREE.Vector3(toWorldX(p.x), 1.3, toWorldZ(p.y)));
+        vecs.forEach(v => {
+          const m = new THREE.Mesh(markerGeo, new THREE.MeshBasicMaterial({ color }));
+          m.position.copy(v);
+          surveyGroup.add(m);
+        });
+        if (vecs.length > 1) {
+          const g = new THREE.BufferGeometry().setFromPoints(vecs);
+          surveyGroup.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color })));
+        }
+      };
+
+      if (appState.surveySubMode === 'drawRoad') drawPath(appState.draftRoadPts, '#34D399');
+      else drawPath(appState.measurePts, '#38BDF8');
+
+      updateSurveyReadout();
+    }
+
+    function updateSurveyReadout() {
+      const el = document.getElementById('surveyReadoutText');
+      if (!el) return;
+
+      if (appState.surveySubMode === 'drawRoad') {
+        const n = appState.draftRoadPts.length;
+        el.textContent = n === 0
+          ? 'روی زمین سه‌بعدی کلیک کنید تا نقاط سرک جدید ثبت شود.'
+          : `${n} نقطه ثبت شد — برای اتمام، «ثبت سرک در دنیای ۳D» را بزنید.`;
+        return;
+      }
+
+      const n = appState.measurePts.length;
+      if (n === 0) {
+        el.textContent = 'برای اندازه‌گیری، دو یا چند نقطه روی زمین انتخاب کنید.';
+      } else if (n === 1) {
+        el.textContent = 'نقطه دوم را انتخاب کنید…';
+      } else {
+        let total = 0;
+        for (let i = 0; i < n - 1; i++) {
+          const a = appState.measurePts[i], b = appState.measurePts[i + 1];
+          total += Math.hypot(toWorldX(b.x) - toWorldX(a.x), toWorldZ(b.y) - toWorldZ(a.y));
+        }
+        const meters = total * METERS_PER_UNIT;
+        el.textContent = meters >= 1000
+          ? `فاصله مجموعی: ${(meters / 1000).toFixed(2)} کیلومتر (${n} نقطه)`
+          : `فاصله مجموعی: ${Math.round(meters)} متر (${n} نقطه)`;
+      }
+    }
+
+    function finalizeCustom3DRoad() {
+      if (appState.draftRoadPts.length < 2) {
+        showToast('برای ثبت سرک حداقل دو نقطه لازم است', 'warn');
+        return;
+      }
+      const pts = appState.draftRoadPts.slice();
+      customRoadGroup.add(create3DRoadFromPolyline(pts, 9, true, true));
+      userCustomRoads.push({ id: `custom_${Date.now()}`, pts, width: 9 });
+      appState.draftRoadPts = [];
+      updateSurveyVisuals();
+      showToast('سرک جدید در دنیای سه‌بعدی ثبت شد', 'success');
+    }
+
+    function undoSurveyPoint() {
+      if (appState.surveySubMode === 'drawRoad') appState.draftRoadPts.pop();
+      else appState.measurePts.pop();
+      updateSurveyVisuals();
+    }
+
+    function clearSurveyObjects() {
+      appState.draftRoadPts = [];
+      appState.measurePts = [];
+      disposeGroupChildren(surveyGroup);
+      disposeGroupChildren(customRoadGroup);
+      userCustomRoads = [];
+      updateSurveyVisuals();
+      showToast('همهٔ ترسیم‌ها و سرک‌های سفارشی پاک شد', 'info');
+    }
+
+    /* ============================================================================
+       7. POINTER / KEYBOARD / TOUCH INTERACTION
+       ============================================================================ */
+    function ndcFromEvent(e) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      return new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1
+      );
+    }
+
+    function getGroundPointFromEvent(e) {
+      raycaster.setFromCamera(ndcFromEvent(e), camera);
+      const hits = raycaster.intersectObject(satGroundMesh, false);
+      return hits.length ? hits[0].point : null;
+    }
+
+    function pickLandmarkAtEvent(e) {
+      raycaster.setFromCamera(ndcFromEvent(e), camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      return hits.length ? hits[0].object.userData.landmark : null;
+    }
+
+    function handleTap(e) {
+      if (appState.mode === 'survey') {
+        const p = getGroundPointFromEvent(e);
+        if (!p) return;
+        const planPt = { x: toPlanX(p.x), y: toPlanY(p.z) };
+        if (appState.surveySubMode === 'drawRoad') appState.draftRoadPts.push(planPt);
+        else appState.measurePts.push(planPt);
+        updateSurveyVisuals();
+        return;
+      }
+
+      if (appState.mode === 'explore') {
+        const lm = pickLandmarkAtEvent(e);
+        if (lm) selectLandmarkByUid(lm.uid, false);
+        else closeLandmarkPopup();
+      }
+    }
+
+    function setupInteraction() {
+      const dom = renderer.domElement;
+      let lastX = 0, lastY = 0, downX = 0, downY = 0;
+
+      dom.addEventListener('pointerdown', (e) => {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+        dom.setPointerCapture(e.pointerId);
+        appState.isPointerDown = true;
+        appState.isPanning = (e.button === 1) || e.shiftKey;
+        appState.pointerMoved = false;
+        lastX = downX = e.clientX;
+        lastY = downY = e.clientY;
+      });
+
+      dom.addEventListener('pointermove', (e) => {
+        if (!appState.isPointerDown) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) appState.pointerMoved = true;
+        if (appState.mode === 'drive') return;
+
+        if (appState.isPanning) {
+          const scale = appState.orbitDist * 0.0016;
+          const fwd = new THREE.Vector3();
+          camera.getWorldDirection(fwd);
+          fwd.y = 0;
+          fwd.normalize();
+          const side = new THREE.Vector3(-fwd.z, 0, fwd.x);
+          appState.orbitTarget.addScaledVector(side, -dx * scale);
+          appState.orbitTarget.addScaledVector(fwd, dy * scale);
+          appState.orbitTarget.x = Math.max(-620, Math.min(620, appState.orbitTarget.x));
+          appState.orbitTarget.z = Math.max(-720, Math.min(720, appState.orbitTarget.z));
+        } else {
+          appState.orbitYaw -= dx * 0.006;
+          appState.orbitTiltDeg = Math.max(20, Math.min(89, appState.orbitTiltDeg - dy * 0.22));
+          const sl = document.getElementById('cameraTiltSlider');
+          const tv = document.getElementById('tiltAngleVal');
+          if (sl) sl.value = Math.round(appState.orbitTiltDeg);
+          if (tv) tv.textContent = `${Math.round(appState.orbitTiltDeg)}°`;
+        }
+      });
+
+      const endPointer = (e) => {
+        if (!appState.isPointerDown) return;
+        appState.isPointerDown = false;
+        if (!appState.pointerMoved) handleTap(e);
+        appState.isPanning = false;
+      };
+      dom.addEventListener('pointerup', endPointer);
+      dom.addEventListener('pointercancel', () => {
+        appState.isPointerDown = false;
+        appState.isPanning = false;
+      });
+      dom.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      dom.addEventListener('wheel', (e) => {
+        if (appState.mode === 'drive') return;
+        e.preventDefault();
+        appState.orbitDist = Math.max(60, Math.min(1400, appState.orbitDist + e.deltaY * 0.6));
+      }, { passive: false });
+    }
+
+    function setupKeyboard() {
+      const blocked = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'];
+      window.addEventListener('keydown', (e) => {
+        keys[e.code] = true;
+        if (blocked.includes(e.code)) e.preventDefault();
+        if (e.code === 'KeyC') cycleDriveCamera();
+        if (e.code === 'KeyR') resetCarToRoad();
+      });
+      window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+      window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+    }
+
+    function setupTouchControls() {
+      const map = [
+        ['btnTouchLeft',  'left'],
+        ['btnTouchRight', 'right'],
+        ['btnTouchGas',   'gas'],
+        ['btnTouchBrake', 'brake'],
+        ['btnTouchDrift', 'drift']
+      ];
+      for (const [id, key] of map) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const on  = (e) => { e.preventDefault(); touchCtrl[key] = true;  el.classList.add('active'); };
+        const off = (e) => { if (e) e.preventDefault(); touchCtrl[key] = false; el.classList.remove('active'); };
+        el.addEventListener('pointerdown', on);
+        el.addEventListener('pointerup', off);
+        el.addEventListener('pointerleave', off);
+        el.addEventListener('pointercancel', off);
+        el.addEventListener('contextmenu', (ev) => ev.preventDefault());
+      }
+    }
+
+    /* ============================================================================
+       8. 2D RADAR MINI-MAP
+       ============================================================================ */
+    let radarCtx = null;
+    let radarTick = 0;
+
+    function resizeRadarCanvas() {
+      const cv = document.getElementById('radarMiniMap');
+      if (!cv) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = cv.clientWidth || 160;
+      const h = cv.clientHeight || 192;
+      if (cv.width !== Math.floor(w * dpr) || cv.height !== Math.floor(h * dpr)) {
+        cv.width = Math.floor(w * dpr);
+        cv.height = Math.floor(h * dpr);
+      }
+      radarCtx = cv.getContext('2d');
+    }
+
+    function drawRadarMiniMap() {
+      if (++radarTick % 3 !== 0) return;
+      const cv = document.getElementById('radarMiniMap');
+      if (!cv) return;
+      if (!radarCtx) resizeRadarCanvas();
+
+      const ctx = radarCtx;
+      const W = cv.width, H = cv.height;
+      const dpr = W / (cv.clientWidth || W);
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#0B0F17';
+      ctx.fillRect(0, 0, W, H);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = W / dpr, h = H / dpr;
+      const pad = 6;
+      const s = Math.min((w - pad * 2) / WORLD_W, (h - pad * 2) / WORLD_D);
+      const ox = (w - WORLD_W * s) / 2;
+      const oy = (h - WORLD_D * s) / 2;
+      const mx = (wx) => ox + (wx + WORLD_W / 2) * s;
+      const my = (wz) => oy + (wz + WORLD_D / 2) * s;
+
+      ctx.beginPath();
+      townshipPolygonPlan.forEach((p, i) => {
+        const X = mx(toWorldX(p.x)), Y = my(toWorldZ(p.y));
+        i === 0 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.lineWidth = 1;
+      for (const r of majorRoadPolylines) {
+        ctx.beginPath();
+        r.pts.forEach((p, i) => {
+          const X = mx(toWorldX(p.x)), Y = my(toWorldZ(p.y));
+          i === 0 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
+        });
+        ctx.stroke();
+      }
+
+      for (const lm of ALL_LANDMARKS) {
+        ctx.fillStyle = lm.color;
+        ctx.beginPath();
+        ctx.arc(mx(lm.wx), my(lm.wz), 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const target = getActiveGpsTarget();
+      if (target) {
+        const tx = mx(target.wx), ty = my(target.wz);
+        const pulse = 3 + Math.sin(Date.now() * 0.006) * 1.6;
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(tx, ty, pulse + 2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath();
+        ctx.arc(tx, ty, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(mx(carGroup.position.x), my(carGroup.position.z));
+      ctx.rotate(Math.PI - carPhysics.heading);
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath();
+      ctx.moveTo(0, -5);
+      ctx.lineTo(3.4, 4);
+      ctx.lineTo(0, 2);
+      ctx.lineTo(-3.4, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* ============================================================================
+       9. RESIZE, RENDER LOOP, BOOTSTRAP
+       ============================================================================ */
+    function onResize() {
+      const mount = document.getElementById('webglMount');
+      if (!mount || !renderer) return;
+      const w = mount.clientWidth, h = mount.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      resizeRadarCanvas();
+    }
+
+    const simClock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(simClock.getDelta(), 0.05);
+
+      if (appState.mode === 'drive') updateDrivingSimulation(dt);
+      updateCamera(dt);
+
+      if (targetBeaconGroup && targetBeaconGroup.visible) {
+        const s = 1 + Math.sin(Date.now() * 0.004) * 0.07;
+        targetBeaconGroup.scale.set(s, 1, s);
+        targetBeaconGroup.rotation.y += dt * 1.2;
+      }
+      if (selectionRingMesh && selectionRingMesh.visible) {
+        selectionRingMesh.rotation.z += dt * 0.8;
+      }
+
+      drawRadarMiniMap();
+      renderer.render(scene, camera);
+    }
+
+    function boot() {
+      initThreeScene();
+      setupInteraction();
+      setupKeyboard();
+      setupTouchControls();
+      resizeRadarCanvas();
+
+      appState.startTime = Date.now();
+      switchAppMode('drive');
+      setNavType('mission');
+      setPlanBlend(45);
+      syncMissionHud();
+
+      window.addEventListener('resize', onResize);
+      onResize();
+
+      animate();
+      showToast('شهرک رهایشی حاجی فضل احمد عمر آماده است — برای رانندگی دکمه گاز را بگیرید', 'success');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>
